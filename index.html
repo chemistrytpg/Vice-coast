@@ -295,6 +295,384 @@
       justify-content: flex-end;
     }
 
+    .telemetry-card {
+      padding: 6px 12px;
+      border-radius: 10px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(10px);
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.62rem;
+      letter-spacing: 0.1em;
+      color: rgba(255, 255, 255, 0.82);
+      display: flex;
+      gap: 12px;
+    }
+
+    #fps-val { color: var(--neon-cyan); font-weight: 700; }
+    #coords-val { color: var(--neon-sun); }
+
+    /* Top Center: Active Challenge Banner & Weapon Dock */
+    .hud-top-center {
+      position: absolute;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      pointer-events: auto;
+      z-index: 12;
+      max-width: min(460px, 56vw);
+    }
+
+    .action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    #challenge-banner {
+      display: none;
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 14px;
+      background: rgba(11, 9, 24, 0.82);
+      border: 1px solid rgba(255, 46, 151, 0.55);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    #challenge-banner.active {
+      display: block;
+    }
+
+    .ch-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+
+    .ch-timer {
+      color: var(--neon-sun);
+    }
+
+    .ch-sub {
+      font-size: 0.72rem;
+      color: rgba(255, 255, 255, 0.82);
+      margin-bottom: 6px;
+    }
+
+    .ch-bar-bg {
+      width: 100%;
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      overflow: hidden;
+    }
+
+    #ch-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--neon-cyan), var(--neon-pink));
+      transition: width 0.12s linear;
+    }
+
+    .weapon-dock {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 12px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(10px);
+    }
+
+    .weapon-dock.visible {
+      display: flex;
+    }
+
+    .w-btn {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.62rem;
+      font-weight: 700;
+      padding: 6px 9px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(20, 16, 40, 0.75);
+      color: #e5e7eb;
+      cursor: pointer;
+    }
+
+    .w-btn.active {
+      border-color: var(--neon-pink);
+      background: rgba(255, 46, 151, 0.35);
+      color: #fff;
+      box-shadow: 0 0 12px rgba(255, 46, 151, 0.4);
+    }
+
+    .w-fire-btn {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.64rem;
+      font-weight: 800;
+      padding: 6px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--neon-cyan);
+      background: linear-gradient(135deg, rgba(0, 240, 255, 0.35), rgba(255, 46, 151, 0.35));
+      color: #fff;
+      cursor: pointer;
+    }
+
+    /* Drawers & Modals (Garage, Multiplayer, Challenges) */
+    .drawer-panel {
+      display: none;
+      position: fixed;
+      top: 112px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(560px, 92vw);
+      max-height: 74vh;
+      overflow-y: auto;
+      padding: 18px;
+      border-radius: 18px;
+      background: rgba(10, 8, 22, 0.92);
+      border: 1px solid rgba(0, 240, 255, 0.42);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
+      z-index: 30;
+      pointer-events: auto;
+    }
+
+    .drawer-panel.open {
+      display: block;
+    }
+
+    .drawer-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .drawer-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      color: var(--neon-cyan);
+    }
+
+    .close-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #fff;
+      border-radius: 8px;
+      padding: 4px 10px;
+      cursor: pointer;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.68rem;
+    }
+
+    .veh-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .veh-card {
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(22, 18, 44, 0.75);
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .veh-card.selected {
+      border-color: var(--neon-pink);
+      box-shadow: 0 0 16px rgba(255, 46, 151, 0.3);
+      background: rgba(45, 18, 56, 0.8);
+    }
+
+    .veh-name {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+
+    .veh-desc {
+      font-size: 0.72rem;
+      color: rgba(255, 255, 255, 0.72);
+      margin-bottom: 8px;
+    }
+
+    .stat-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.66rem;
+      color: rgba(255, 255, 255, 0.8);
+      margin-top: 3px;
+    }
+
+    .stat-bar {
+      height: 5px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.14);
+      overflow: hidden;
+      margin-top: 2px;
+    }
+
+    .stat-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--neon-cyan), var(--neon-sun));
+    }
+
+    .swatch-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin-top: 10px;
+    }
+
+    .swatch {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.45);
+      cursor: pointer;
+    }
+
+    .swatch.active {
+      border-color: #fff;
+      transform: scale(1.15);
+      box-shadow: 0 0 10px #fff;
+    }
+
+    .mp-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .mp-input {
+      flex: 1;
+      min-width: 140px;
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(0, 240, 255, 0.35);
+      background: rgba(15, 13, 30, 0.9);
+      color: #fff;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.78rem;
+    }
+
+    textarea.sdp-box {
+      width: 100%;
+      height: 64px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(10, 9, 20, 0.9);
+      color: #a5f3fc;
+      font-family: monospace;
+      font-size: 0.68rem;
+      padding: 6px;
+      margin-top: 6px;
+      resize: vertical;
+    }
+
+    .roster-box {
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.05);
+      font-size: 0.75rem;
+      margin-top: 8px;
+    }
+
+    .ch-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(22, 18, 44, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      margin-bottom: 8px;
+    }
+
+    .toast-msg {
+      position: fixed;
+      bottom: 242px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: rgba(14, 11, 28, 0.92);
+      border: 1px solid var(--neon-cyan);
+      color: #fff;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      z-index: 40;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .toast-msg.show {
+      opacity: 1;
+    }
+
+    /* Automatic Mobile Touch Controls */
+    #touch-controls {
+      display: none;
+      position: fixed;
+      bottom: 18px;
+      right: 16px;
+      z-index: 20;
+      pointer-events: auto;
+      gap: 8px;
+      flex-direction: column;
+      align-items: center;
+    }
+    body.is-touch #touch-controls { display: flex; }
+    .touch-row { display: flex; gap: 8px; }
+    .t-btn {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      border: 1px solid rgba(0, 240, 255, 0.55);
+      background: rgba(11, 9, 24, 0.72);
+      backdrop-filter: blur(8px);
+      color: #fff;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      touch-action: none;
+    }
+    .t-btn:active {
+      background: rgba(255, 46, 151, 0.55);
+      border-color: #ff2e97;
+    }
+
     .kbd {
       display: inline-block;
       padding: 1px 6px;
@@ -321,12 +699,38 @@
     <!-- Top Left -->
     <div class="hud-top-left">
       <div class="brand-card">
-        <span class="brand-sub">STATE OF LEONIDA // 1400M &times; 1400M</span>
+        <span class="brand-sub">STATE OF LEONIDA // 1800M &times; 1800M</span>
         <span id="district-name">VICE BEACH</span>
       </div>
       <div class="mode-switch">
         <button id="mode-drone" class="btn-pill active" type="button">DRONE CAM [F]</button>
         <button id="mode-car" class="btn-pill" type="button">SPORTS CAR [V]</button>
+      </div>
+    </div>
+
+    <!-- Top Center: Garage, Challenges, Multiplayer, Active Challenge & Weapons -->
+    <div class="hud-top-center">
+      <div class="action-bar">
+        <button id="open-garage" class="btn-pill" type="button">GARAGE [G]</button>
+        <button id="open-challenges" class="btn-pill" type="button">CHALLENGES [J]</button>
+        <button id="open-mp" class="btn-pill" type="button">MULTIPLAYER [M]</button>
+        <button id="audio-toggle" class="btn-pill" type="button">AUDIO: ON</button>
+      </div>
+
+      <div id="challenge-banner">
+        <div class="ch-top">
+          <span id="ch-title">CHALLENGE</span>
+          <span class="ch-timer" id="ch-timer">60.0s</span>
+        </div>
+        <div class="ch-sub" id="ch-objective">Objective</div>
+        <div class="ch-bar-bg"><div id="ch-bar-fill"></div></div>
+      </div>
+
+      <div class="weapon-dock" id="weapon-dock">
+        <button class="w-btn active" data-w="0" type="button">[1] BLASTER</button>
+        <button class="w-btn" data-w="1" type="button">[2] EMP</button>
+        <button class="w-btn" data-w="2" type="button">[3] MISSILE</button>
+        <button class="w-fire-btn" id="hud-fire-btn" type="button">FIRE</button>
       </div>
     </div>
 
@@ -340,11 +744,12 @@
         <input id="time-slider" type="range" min="0" max="1" step="0.005" value="0.73" />
       </div>
       <div class="tp-grid">
-        <button class="tp-btn" data-tp="beach" type="button">Vice Beach</button>
+        <button class="tp-btn" data-tp="beach" type="button">Ocean Drive</button>
+        <button class="tp-btn" data-tp="pier" type="button">Pier &amp; Wheel</button>
         <button class="tp-btn" data-tp="downtown" type="button">Downtown</button>
         <button class="tp-btn" data-tp="starfish" type="button">Starfish Island</button>
         <button class="tp-btn" data-tp="port" type="button">Marina &amp; Port</button>
-        <button class="tp-btn" data-tp="park" type="button">Little Cuba Park</button>
+        <button class="tp-btn" data-tp="park" type="button">City Park</button>
         <button class="tp-btn" data-tp="highway" type="button">Highway Loop</button>
       </div>
     </div>
@@ -361,6 +766,10 @@
         <span id="speed-value">0</span>
         <span class="speed-unit">KM/H</span>
       </div>
+      <div class="telemetry-card">
+        <span>FPS: <span id="fps-val">60</span></span>
+        <span id="coords-val">X: 0 Z: 0</span>
+      </div>
       <div class="controls-card" id="controls-hint">
         <span><span class="kbd">WASD</span>Move</span>
         <span><span class="kbd">Q/E</span>Up/Down</span>
@@ -369,7 +778,65 @@
         <span><span class="kbd">SCROLL</span>Zoom</span>
       </div>
     </div>
+
+    <!-- Mobile Touch Controls -->
+    <div id="touch-controls">
+      <div class="touch-row">
+        <button class="t-btn" id="touch-fire" type="button">✦</button>
+        <button class="t-btn" data-key="KeyW" type="button">▲</button>
+        <button class="t-btn" data-key="KeyE" type="button">E</button>
+      </div>
+      <div class="touch-row">
+        <button class="t-btn" data-key="KeyA" type="button">◀</button>
+        <button class="t-btn" data-key="KeyS" type="button">▼</button>
+        <button class="t-btn" data-key="KeyD" type="button">▶</button>
+      </div>
+    </div>
   </div>
+
+  <!-- Garage Drawer -->
+  <div class="drawer-panel" id="garage-panel">
+    <div class="drawer-header">
+      <span class="drawer-title">LEONIDA GARAGE // SELECT VEHICLE</span>
+      <button class="close-btn" data-close="garage-panel" type="button">CLOSE</button>
+    </div>
+    <div class="veh-grid" id="veh-grid"></div>
+    <div class="swatch-row" id="swatch-row">
+      <span style="font-size:0.72rem;color:rgba(255,255,255,0.75);margin-right:4px;">PAINT:</span>
+    </div>
+  </div>
+
+  <!-- Challenges Drawer -->
+  <div class="drawer-panel" id="challenges-panel">
+    <div class="drawer-header">
+      <span class="drawer-title">OPEN-WORLD CHALLENGES // CASH: $<span id="cash-val">0</span></span>
+      <button class="close-btn" data-close="challenges-panel" type="button">CLOSE</button>
+    </div>
+    <div id="challenges-list"></div>
+  </div>
+
+  <!-- Multiplayer Drawer -->
+  <div class="drawer-panel" id="mp-panel">
+    <div class="drawer-header">
+      <span class="drawer-title">ONLINE MULTIPLAYER // P2P &amp; SYNC</span>
+      <button class="close-btn" data-close="mp-panel" type="button">CLOSE</button>
+    </div>
+    <div class="mp-row">
+      <input class="mp-input" id="mp-name" type="text" maxlength="16" value="ViceDriver86" placeholder="Callsign" />
+      <input class="mp-input" id="mp-room" type="text" maxlength="12" value="LEONIDA1" placeholder="Room Code" />
+      <button class="btn-pill active" id="mp-connect-btn" type="button">JOIN / HOST ROOM</button>
+    </div>
+    <div class="mp-row">
+      <button class="tp-btn" id="mp-convoy-btn" type="button">CONVOY RACERS: ON</button>
+      <button class="tp-btn" id="mp-offer-btn" type="button">CREATE WEBRTC OFFER</button>
+      <button class="tp-btn" id="mp-answer-btn" type="button">ACCEPT SDP / ANSWER</button>
+    </div>
+    <textarea class="sdp-box" id="mp-sdp-out" readonly placeholder="WebRTC SDP Offer/Answer appears here to copy to another device..."></textarea>
+    <textarea class="sdp-box" id="mp-sdp-in" placeholder="Paste remote WebRTC SDP Offer or Answer here, then click ACCEPT SDP / ANSWER..."></textarea>
+    <div class="roster-box" id="mp-roster">Status: Local Tab Channel Ready (Room: LEONIDA1) &bull; Players: 1</div>
+  </div>
+
+  <div class="toast-msg" id="toast-msg"></div>
 
   <script type="module">
     import * as THREE from 'three';
@@ -379,55 +846,1143 @@
     import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 
     // =========================================================================
-    // WORLD CONSTANTS & DISTRICTS (~1400m x 1400m)
+    // WORLD CONSTANTS & DISTRICTS (~1800m x 1800m)
     // =========================================================================
-    // Mainland (West): x from -650 to -120
-    // Intercoastal Waterway (Bay): x from -120 to +220
-    //   -> Starfish Island: centered at (50, 0), radius ~82m
-    // Vice Beach Barrier Island (East): x from +220 to +510
-    //   -> Vice Beach Sand: x from +400 to +510
-    //   -> Atlantic Ocean: x > +510
-    // Leonida Marina & Port (South): centered at (-260, +380)
-
     const TELEPORTS = {
-      beach:    { pos: [365, 38, 120],  target: [320, 12, -20],  car: [350, 0.3, 60, 0] },
-      downtown: { pos: [-200, 95, -60], target: [-320, 34, -40], car: [-290, 0.3, 20, 0] },
-      starfish: { pos: [145, 42, 105],  target: [50, 8, 0],      car: [50, 0.3, 32, Math.PI / 2] },
-      port:     { pos: [-110, 62, 460], target: [-290, 14, 370], car: [-240, 0.3, 340, Math.PI / 2] },
-      park:     { pos: [-260, 52, -250],target: [-390, 6, -340], car: [-340, 0.3, -290, 0] },
-      highway:  { pos: [160, 85, -360], target: [40, 16, -260],  car: [50, 14.3, -280, Math.PI / 2] }
+      beach:    { pos: [370, 34, 140],   target: [315, 14, 0],     car: [355, 0.3, 90, 0] },
+      pier:     { pos: [595, 42, 130],   target: [575, 22, 40],    car: [365, 0.3, 40, -Math.PI / 2] },
+      downtown: { pos: [-190, 108, -70], target: [-340, 36, -30],  car: [-290, 0.3, 25, 0] },
+      starfish: { pos: [160, 44, 115],   target: [50, 8, 0],       car: [50, 0.3, 32, Math.PI / 2] },
+      port:     { pos: [-90, 68, 490],   target: [-290, 16, 380],  car: [-240, 0.3, 340, Math.PI / 2] },
+      park:     { pos: [-250, 56, -260], target: [-410, 6, -350],  car: [-340, 0.3, -290, 0] },
+      highway:  { pos: [180, 96, -370],  target: [40, 18, -240],   car: [50, 14.3, -280, Math.PI / 2] }
     };
 
     const state = {
       mode: 'drone', // 'drone' | 'car'
       timeOfDay: 0.73,
-      elapsed: 0
+      elapsed: 0,
+      cash: 0,
+      selectedVehicle: 'valkyrie',
+      selectedColor: '#ff2e97',
+      weaponIndex: 0,
+      convoyEnabled: true,
+      roomCode: 'LEONIDA1',
+      playerName: 'ViceDriver86'
     };
+
+    function showToast(msg) {
+      const el = document.getElementById('toast-msg');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove('show'), 2400);
+    }
+
+    // =========================================================================
+    // WEB AUDIO API SYNTHESIZER (ENGINE, DRIFT, WEAPONS, CHALLENGES)
+    // =========================================================================
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    let audioEnabled = true;
+    const engineOsc = audioCtx.createOscillator();
+    const engineGain = audioCtx.createGain();
+    engineOsc.type = 'sawtooth';
+    engineOsc.frequency.value = 55;
+    engineGain.gain.value = 0.0;
+    engineOsc.connect(engineGain);
+    engineGain.connect(audioCtx.destination);
+    engineOsc.start();
+
+    function unlockAudio() {
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+    }
+
+    function playTone(freq, endFreq, dur, type = 'triangle', vol = 0.12) {
+      if (!audioEnabled) return;
+      unlockAudio();
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, now);
+      osc.frequency.exponentialRampToValueAtTime(Math.max(30, endFreq), now + dur);
+      gain.gain.setValueAtTime(vol, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + dur);
+    }
+
+    // Detect touch device automatically
+    if ('ontouchstart' in window || navigator.maxTouchPoints > 0) {
+      document.body.classList.add('is-touch');
+    }
 
     const keys = {};
     window.addEventListener('keydown', (e) => {
+      unlockAudio();
       keys[e.code] = true;
       if (e.code === 'KeyF') setMode('drone');
       if (e.code === 'KeyV') setMode('car');
+      if (e.code === 'KeyG') toggleDrawer('garage-panel');
+      if (e.code === 'KeyJ') toggleDrawer('challenges-panel');
+      if (e.code === 'KeyM') toggleDrawer('mp-panel');
+      if (e.code === 'Digit1') selectWeapon(0);
+      if (e.code === 'Digit2') selectWeapon(1);
+      if (e.code === 'Digit3') selectWeapon(2);
+      if (e.code === 'Space' && state.mode === 'car') {
+        e.preventDefault();
+        fireCurrentWeapon();
+      }
+    });
+    window.addEventListener('keyup', (e) => {
+      keys[e.code] = false;
+    });
+
+    document.querySelectorAll('.t-btn[data-key]').forEach((btn) => {
+      const code = btn.dataset.key;
+      btn.addEventListener('pointerdown', (e) => { e.preventDefault(); unlockAudio(); keys[code] = true; });
+      btn.addEventListener('pointerup', () => { keys[code] = false; });
+      btn.addEventListener('pointerleave', () => { keys[code] = false; });
+      btn.addEventListener('pointercancel', () => { keys[code] = false; });
+    });
+    document.getElementById('touch-fire')?.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      unlockAudio();
+      fireCurrentWeapon();
+    });
+    window.addEventListener('keyup', (e) => {
+      keys[e.code] = false;
+    });
+
+    document.querySelectorAll('.t-btn').forEach((btn) => {
+      const code = btn.dataset.key;
+      btn.addEventListener('pointerdown', (e) => { e.preventDefault(); keys[code] = true; });
+      btn.addEventListener('pointerup', () => { keys[code] = false; });
+      btn.addEventListener('pointerleave', () => { keys[code] = false; });
+      btn.addEventListener('pointercancel', () => { keys[code] = false; });
     });
     window.addEventListener('keyup', (e) => {
       keys[e.code] = false;
     });
 
     // =========================================================================
-    // PROCEDURAL CANVAS TEXTURES (ZERO EXTERNAL ASSETS)
+    // 4 PROCEDURAL VEHICLES + LIVE GARAGE BUILDER
     // =========================================================================
-    function makeCanvasTex(w, h, drawFn, repeatX = 1, repeatY = 1) {
+    const VEHICLE_SPECS = {
+      valkyrie: {
+        id: 'valkyrie',
+        name: 'Valkyrie GT',
+        desc: 'Sleek neon supercar with rear wing & twin intakes.',
+        topSpeed: 84,
+        accel: 54,
+        turn: 2.35,
+        pitchBase: 62,
+        stats: { speed: 95, acc: 88, drift: 86 }
+      },
+      palmetto: {
+        id: 'palmetto',
+        name: "Palmetto '86",
+        desc: 'Classic open-top Vice retro wedge coupe with louvers.',
+        topSpeed: 74,
+        accel: 46,
+        turn: 2.15,
+        pitchBase: 54,
+        stats: { speed: 80, acc: 78, drift: 94 }
+      },
+      biscayne: {
+        id: 'biscayne',
+        name: 'Biscayne V8',
+        desc: 'Heavy muscle interceptor with hood scoop & wide stance.',
+        topSpeed: 78,
+        accel: 58,
+        turn: 1.95,
+        pitchBase: 44,
+        stats: { speed: 86, acc: 94, drift: 76 }
+      },
+      dunerunner: {
+        id: 'dunerunner',
+        name: 'Dune Runner 4x4',
+        desc: 'High-clearance coastal off-roader with roof lightbar.',
+        topSpeed: 68,
+        accel: 49,
+        turn: 2.25,
+        pitchBase: 48,
+        stats: { speed: 74, acc: 82, drift: 84 }
+      }
+    };
+
+    const PAINT_SWATCHES = ['#ff2e97', '#00f0ff', '#ff9a3c', '#38bdf8', '#facc15', '#a855f7'];
+
+    const car = new THREE.Group();
+    const carBodyMat = new THREE.MeshPhysicalMaterial({
+      color: state.selectedColor,
+      metalness: 0.78,
+      roughness: 0.18,
+      clearcoat: 1.0
+    });
+    const carModelHolder = new THREE.Group();
+    const glow = new THREE.Mesh(
+      new THREE.PlaneGeometry(2.1, 4.0),
+      new THREE.MeshBasicMaterial({ color: 0x00f0ff, transparent: true, opacity: 0.48, side: THREE.DoubleSide })
+    );
+    glow.rotation.x = -Math.PI / 2;
+    glow.position.y = 0.08;
+    const nitroFlame = new THREE.Mesh(
+      new THREE.ConeGeometry(0.45, 2.2, 8),
+      new THREE.MeshBasicMaterial({ color: 0x00f0ff })
+    );
+    nitroFlame.rotation.x = Math.PI / 2;
+    nitroFlame.position.set(0, 0.55, 2.8);
+    nitroFlame.visible = false;
+    car.add(carModelHolder, glow, nitroFlame);
+    car.position.set(350, 0.3, 60);
+    scene.add(car);
+
+    const carState = { x: 350, y: 0.3, z: 60, heading: 0, speed: 0, driftTime: 0, lastDriftSign: 0 };
+
+    function buildVehicleMesh(targetHolder, specId, hexColor) {
+      while (targetHolder.children.length > 0) {
+        targetHolder.remove(targetHolder.children[0]);
+      }
+      const bodyMat = new THREE.MeshPhysicalMaterial({
+        color: hexColor,
+        metalness: 0.78,
+        roughness: 0.18,
+        clearcoat: 1.0
+      });
+      const glassMat = new THREE.MeshStandardMaterial({ color: 0x0d1324, roughness: 0.08, metalness: 0.6 });
+      const darkMat = new THREE.MeshStandardMaterial({ color: 0x181822, roughness: 0.7 });
+
+      const base = new THREE.Mesh(new THREE.BoxGeometry(2.15, 0.52, 4.6), bodyMat);
+      base.position.y = 0.52;
+      base.castShadow = true;
+      targetHolder.add(base);
+
+      if (specId === 'valkyrie') {
+        const cabin = new THREE.Mesh(new THREE.BoxGeometry(1.7, 0.46, 1.9), glassMat);
+        cabin.position.set(0, 0.96, 0.1);
+        const wing = new THREE.Mesh(new THREE.BoxGeometry(2.3, 0.12, 0.55), bodyMat);
+        wing.position.set(0, 1.02, 2.05);
+        const pL = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.35, 0.3), darkMat);
+        pL.position.set(-0.75, 0.85, 2.05);
+        const pR = pL.clone();
+        pR.position.x = 0.75;
+        targetHolder.add(cabin, wing, pL, pR);
+      } else if (specId === 'palmetto') {
+        const windshield = new THREE.Mesh(new THREE.BoxGeometry(1.75, 0.42, 0.18), glassMat);
+        windshield.position.set(0, 0.92, -0.55);
+        windshield.rotation.x = 0.35;
+        const louvers = new THREE.Mesh(new THREE.BoxGeometry(1.65, 0.12, 1.4), darkMat);
+        louvers.position.set(0, 0.82, 1.15);
+        targetHolder.add(windshield, louvers);
+      } else if (specId === 'biscayne') {
+        const cabin = new THREE.Mesh(new THREE.BoxGeometry(1.88, 0.58, 2.1), glassMat);
+        cabin.position.set(0, 1.05, 0.15);
+        const scoop = new THREE.Mesh(new THREE.BoxGeometry(0.75, 0.28, 1.1), darkMat);
+        scoop.position.set(0, 0.9, -1.35);
+        const bullbar = new THREE.Mesh(new THREE.BoxGeometry(2.3, 0.24, 0.25), new THREE.MeshStandardMaterial({ color: 0xe2e8f0, metalness: 0.85, roughness: 0.2 }));
+        bullbar.position.set(0, 0.48, -2.38);
+        targetHolder.add(cabin, scoop, bullbar);
+      } else {
+        // dunerunner 4x4
+        base.position.y = 0.85;
+        const cage = new THREE.Mesh(new THREE.BoxGeometry(1.85, 0.65, 2.1), darkMat);
+        cage.position.set(0, 1.38, 0.1);
+        const lightbar = new THREE.Mesh(new THREE.BoxGeometry(1.75, 0.18, 0.25), new THREE.MeshBasicMaterial({ color: 0xfff3b0 }));
+        lightbar.position.set(0, 1.75, -0.75);
+        targetHolder.add(cage, lightbar);
+      }
+
+      const wheelRadius = specId === 'dunerunner' ? 0.58 : 0.42;
+      const wheelWidth = specId === 'biscayne' ? 0.44 : 0.34;
+      const wGeo = new THREE.CylinderGeometry(wheelRadius, wheelRadius, wheelWidth, 14);
+      wGeo.rotateZ(Math.PI / 2);
+      const yPos = wheelRadius;
+      [[-1.12, yPos, -1.45], [1.12, yPos, -1.45], [-1.12, yPos, 1.45], [1.12, yPos, 1.45]].forEach(([wx, wy, wz]) => {
+        const w = new THREE.Mesh(wGeo, darkMat);
+        w.position.set(wx, wy, wz);
+        w.castShadow = true;
+        targetHolder.add(w);
+      });
+    }
+
+    buildVehicleMesh(carModelHolder, state.selectedVehicle, state.selectedColor);
+
+    function applyVehicleSelection(specId, hexColor) {
+      state.selectedVehicle = specId;
+      state.selectedColor = hexColor;
+      carBodyMat.color.set(hexColor);
+      buildVehicleMesh(carModelHolder, specId, hexColor);
+      renderGarageUI();
+      broadcastMpState();
+      showToast(`VEHICLE: ${VEHICLE_SPECS[specId].name.toUpperCase()}`);
+    }
+
+    function renderGarageUI() {
+      const grid = document.getElementById('veh-grid');
+      grid.innerHTML = '';
+      Object.values(VEHICLE_SPECS).forEach((v) => {
+        const card = document.createElement('div');
+        card.className = `veh-card ${state.selectedVehicle === v.id ? 'selected' : ''}`;
+        card.innerHTML = `
+          <div class="veh-name">${v.name}</div>
+          <div class="veh-desc">${v.desc}</div>
+          <div class="stat-row"><span>TOP SPEED</span><span>${v.stats.speed}</span></div>
+          <div class="stat-bar"><div class="stat-fill" style="width:${v.stats.speed}%"></div></div>
+          <div class="stat-row"><span>ACCEL</span><span>${v.stats.acc}</span></div>
+          <div class="stat-bar"><div class="stat-fill" style="width:${v.stats.acc}%"></div></div>
+          <div class="stat-row"><span>DRIFT</span><span>${v.stats.drift}</span></div>
+          <div class="stat-bar"><div class="stat-fill" style="width:${v.stats.drift}%"></div></div>
+        `;
+        card.addEventListener('click', () => {
+          applyVehicleSelection(v.id, state.selectedColor);
+          setMode('car');
+        });
+        grid.appendChild(card);
+      });
+
+      const swatchRow = document.getElementById('swatch-row');
+      swatchRow.innerHTML = '<span style="font-size:0.72rem;color:rgba(255,255,255,0.75);margin-right:4px;">PAINT:</span>';
+      PAINT_SWATCHES.forEach((col) => {
+        const s = document.createElement('button');
+        s.type = 'button';
+        s.className = `swatch ${state.selectedColor.toLowerCase() === col.toLowerCase() ? 'active' : ''}`;
+        s.style.background = col;
+        s.addEventListener('click', () => applyVehicleSelection(state.selectedVehicle, col));
+        swatchRow.appendChild(s);
+      });
+    }
+
+    // =========================================================================
+    // 1. DETERMINISTIC LANE-FOLLOWING NPC TRAFFIC (NO SIDEWAYS SWERVING)
+    // =========================================================================
+    // Right-hand lane coordinates:
+    // North-South avenues at x = -400 and x = -290:
+    //   Heading 0 (-Z, Northbound) uses right lane (x + 4.5)
+    //   Heading PI (+Z, Southbound) uses right lane (x - 4.5)
+    // East-West streets at z = -280, -140, 0, 140, 260, 340:
+    //   Heading -PI/2 (+X, Eastbound) uses right lane (z + 4.5)
+    //   Heading +PI/2 (-X, Westbound) uses right lane (z - 4.5)
+    const NS_STREETS = [-400, -290];
+    const EW_STREETS = [-280, -140, 0, 140, 260, 340];
+    const npcCars = [];
+    const npcColors = [0x38bdf8, 0xf97316, 0xa3e635, 0xf43f5e, 0xe2e8f0, 0xc084fc];
+
+    function createNpcMesh(colorHex) {
+      const g = new THREE.Group();
+      const body = new THREE.Mesh(
+        new THREE.BoxGeometry(2.0, 0.72, 4.2),
+        new THREE.MeshStandardMaterial({ color: colorHex, roughness: 0.35, metalness: 0.45 })
+      );
+      body.position.y = 0.56;
+      body.castShadow = true;
+      const top = new THREE.Mesh(
+        new THREE.BoxGeometry(1.65, 0.52, 2.0),
+        new THREE.MeshStandardMaterial({ color: 0x161b2e, roughness: 0.2 })
+      );
+      top.position.set(0, 1.12, 0.1);
+      g.add(body, top);
+      return g;
+    }
+
+    function snapNpcToLane(npc, axis, roadCoord, dir) {
+      npc.axis = axis; // 'NS' | 'EW'
+      npc.roadCoord = roadCoord;
+      npc.dir = dir; // +1 or -1
+      if (axis === 'NS') {
+        npc.laneCoord = roadCoord + (dir < 0 ? 4.5 : -4.5);
+        npc.x = npc.laneCoord;
+        npc.targetHeading = dir < 0 ? 0 : Math.PI;
+      } else {
+        npc.laneCoord = roadCoord + (dir > 0 ? -4.5 : 4.5);
+        npc.z = npc.laneCoord;
+        npc.targetHeading = dir > 0 ? -Math.PI / 2 : Math.PI / 2;
+      }
+      npc.turnCooldown = 1.4;
+    }
+
+    function spawnNpc(idx) {
+      const axis = idx % 2 === 0 ? 'NS' : 'EW';
+      const mesh = createNpcMesh(npcColors[idx % npcColors.length]);
+      scene.add(mesh);
+      const npc = {
+        mesh,
+        x: 0,
+        z: 0,
+        heading: 0,
+        targetHeading: 0,
+        axis: 'NS',
+        roadCoord: -290,
+        laneCoord: -285.5,
+        dir: -1,
+        speed: 18 + (idx % 5) * 2.2,
+        baseSpeed: 18 + (idx % 5) * 2.2,
+        turnCooldown: 1.5
+      };
+      if (axis === 'NS') {
+        const rx = NS_STREETS[idx % NS_STREETS.length];
+        const dir = idx % 4 === 0 ? -1 : 1;
+        npc.z = -320 + ((idx * 97) % 620);
+        snapNpcToLane(npc, 'NS', rx, dir);
+      } else {
+        const rz = EW_STREETS[idx % EW_STREETS.length];
+        const dir = idx % 4 === 1 ? 1 : -1;
+        npc.x = -440 + ((idx * 83) % 220);
+        snapNpcToLane(npc, 'EW', rz, dir);
+      }
+      npc.heading = npc.targetHeading;
+      npc.mesh.position.set(npc.x, 0.25, npc.z);
+      npc.mesh.rotation.y = npc.heading;
+      npcCars.push(npc);
+    }
+
+    for (let i = 0; i < 22; i++) spawnNpc(i);
+
+    function normalizeAngleDiff(target, current) {
+      let diff = ((target - current + Math.PI) % (Math.PI * 2)) - Math.PI;
+      if (diff < -Math.PI) diff += Math.PI * 2;
+      return diff;
+    }
+
+    function updateNpcTraffic(dt) {
+      const maxTurnRate = 2.4; // rad/s clamped angular velocity
+      for (let i = 0; i < npcCars.length; i++) {
+        const npc = npcCars[i];
+        npc.turnCooldown = Math.max(0, npc.turnCooldown - dt);
+
+        // Respawn cleanly if pushed far off road network
+        if (Math.abs(npc.x) > 520 || Math.abs(npc.z) > 460 || npc.x > 160) {
+          const rx = NS_STREETS[i % NS_STREETS.length];
+          npc.z = i % 2 === 0 ? -320 : 320;
+          snapNpcToLane(npc, 'NS', rx, i % 2 === 0 ? 1 : -1);
+          npc.heading = npc.targetHeading;
+        }
+
+        // Smoothly turn toward targetHeading without sideways sliding
+        const angDiff = normalizeAngleDiff(npc.targetHeading, npc.heading);
+        const stepAng = THREE.MathUtils.clamp(angDiff, -maxTurnRate * dt, maxTurnRate * dt);
+        npc.heading += stepAng;
+
+        const fx = -Math.sin(npc.heading);
+        const fz = -Math.cos(npc.heading);
+
+        // Check distance to lead NPC or player car directly ahead in same corridor
+        let desiredSpeed = npc.baseSpeed;
+        for (let j = 0; j < npcCars.length; j++) {
+          if (i === j) continue;
+          const other = npcCars[j];
+          const dx = other.x - npc.x;
+          const dz = other.z - npc.z;
+          const dist = Math.hypot(dx, dz);
+          if (dist < 15 && dist > 0.1) {
+            const dot = (dx * fx + dz * fz) / dist;
+            if (dot > 0.85) {
+              desiredSpeed = Math.min(desiredSpeed, Math.max(0, (dist - 6.5) * 1.8));
+            }
+          }
+        }
+        if (state.mode === 'car') {
+          const pdx = carState.x - npc.x;
+          const pdz = carState.z - npc.z;
+          const pdist = Math.hypot(pdx, pdz);
+          if (pdist < 13 && pdist > 0.1) {
+            const pdot = (pdx * fx + pdz * fz) / pdist;
+            if (pdot > 0.82) {
+              desiredSpeed = Math.min(desiredSpeed, Math.max(0, (pdist - 6.0) * 1.6));
+            }
+          }
+        }
+
+        npc.speed += (desiredSpeed - npc.speed) * Math.min(1, dt * 6);
+        npc.x += fx * npc.speed * dt;
+        npc.z += fz * npc.speed * dt;
+
+        // Lock strictly onto lane coordinate while moving along corridor
+        if (npc.axis === 'NS') {
+          npc.x += (npc.laneCoord - npc.x) * Math.min(1, dt * 10);
+          if (npc.turnCooldown <= 0) {
+            for (const rz of EW_STREETS) {
+              if (Math.abs(npc.z - rz) < 4.0 && Math.abs(angDiff) < 0.08) {
+                if ((i + Math.floor(state.elapsed)) % 3 === 0) {
+                  const newDir = i % 2 === 0 ? 1 : -1;
+                  snapNpcToLane(npc, 'EW', rz, newDir);
+                }
+                break;
+              }
+            }
+          }
+        } else {
+          npc.z += (npc.laneCoord - npc.z) * Math.min(1, dt * 10);
+          if (npc.turnCooldown <= 0) {
+            for (const rx of NS_STREETS) {
+              if (Math.abs(npc.x - rx) < 4.0 && Math.abs(angDiff) < 0.08) {
+                if ((i + Math.floor(state.elapsed * 0.7)) % 3 === 0) {
+                  const newDir = i % 2 === 0 ? -1 : 1;
+                  snapNpcToLane(npc, 'NS', rx, newDir);
+                }
+                break;
+              }
+            }
+          }
+        }
+
+        npc.mesh.position.set(npc.x, 0.25, npc.z);
+        npc.mesh.rotation.y = npc.heading;
+      }
+    }
+
+    // =========================================================================
+    // 5. WEAPONS, TARGET DRONES & DESTRUCTIBLE SUPPLY CRATES
+    // =========================================================================
+    const WEAPONS = [
+      { id: 'blaster', name: 'Neon Pulse Blaster', cooldown: 0.16, color: 0x00f0ff },
+      { id: 'emp', name: 'Shockwave EMP', cooldown: 1.4, color: 0xff2e97 },
+      { id: 'missile', name: 'Nitro Missile', cooldown: 0.85, color: 0xff9a3c }
+    ];
+    let weaponCooldownTimer = 0;
+    const projectiles = [];
+    const empRings = [];
+    const crates = [];
+    const drones = [];
+
+    function selectWeapon(idx) {
+      state.weaponIndex = ((idx % WEAPONS.length) + WEAPONS.length) % WEAPONS.length;
+      document.querySelectorAll('.w-btn').forEach((btn, i) => {
+        btn.classList.toggle('active', i === state.weaponIndex);
+      });
+      showToast(`WEAPON: ${WEAPONS[state.weaponIndex].name.toUpperCase()}`);
+    }
+
+    document.querySelectorAll('.w-btn').forEach((btn) => {
+      btn.addEventListener('click', () => selectWeapon(parseInt(btn.dataset.w, 10)));
+    });
+    document.getElementById('hud-fire-btn').addEventListener('click', () => {
+      unlockAudio();
+      fireCurrentWeapon();
+    });
+
+    // Spawn destructible arcade crates & floating target drones
+    const crateGeo = new THREE.BoxGeometry(2.2, 2.2, 2.2);
+    const crateMat = new THREE.MeshStandardMaterial({ color: 0xff9a3c, emissive: 0x3a1800, roughness: 0.4 });
+    for (let i = 0; i < 18; i++) {
+      const m = new THREE.Mesh(crateGeo, crateMat);
+      const cx = -350 + (i % 6) * 125;
+      const cz = -240 + Math.floor(i / 6) * 210;
+      m.position.set(cx, 1.35, cz);
+      m.castShadow = true;
+      scene.add(m);
+      crates.push({ mesh: m, active: true, respawn: 0 });
+    }
+
+    const droneGeo = new THREE.OctahedronGeometry(1.4, 0);
+    const droneMat = new THREE.MeshBasicMaterial({ color: 0xff2e97, wireframe: false });
+    for (let i = 0; i < 12; i++) {
+      const m = new THREE.Mesh(droneGeo, droneMat);
+      const ang = (i / 12) * Math.PI * 2;
+      const centerX = i < 6 ? -330 : 355;
+      const centerZ = i < 6 ? 0 : 40;
+      m.position.set(centerX + Math.cos(ang) * 48, 6.5, centerZ + Math.sin(ang) * 48);
+      scene.add(m);
+      drones.push({ mesh: m, centerX, centerZ, angle: ang, radius: 48, speed: 0.75, active: true, respawn: 0 });
+    }
+
+    function spawnExplosion(pos, colorHex = 0xff2e97) {
+      const ring = new THREE.Mesh(
+        new THREE.RingGeometry(0.4, 1.3, 18),
+        new THREE.MeshBasicMaterial({ color: colorHex, side: THREE.DoubleSide, transparent: true, opacity: 0.95 })
+      );
+      ring.position.copy(pos);
+      ring.rotation.x = -Math.PI / 2;
+      scene.add(ring);
+      empRings.push({ mesh: ring, age: 0, maxAge: 0.45, maxScale: 9 });
+    }
+
+    function onTargetDestroyed(pos) {
+      spawnExplosion(pos, 0xffd166);
+      playTone(520, 140, 0.25, 'sawtooth', 0.14);
+      state.cash += 150;
+      document.getElementById('cash-val').textContent = state.cash;
+      if (activeChallenge && activeChallenge.id === 'blitz') {
+        activeChallenge.progress = Math.min(activeChallenge.target, activeChallenge.progress + 1);
+      }
+    }
+
+    function fireCurrentWeapon() {
+      if (weaponCooldownTimer > 0) return;
+      const w = WEAPONS[state.weaponIndex];
+      weaponCooldownTimer = w.cooldown;
+
+      const origin = state.mode === 'car'
+        ? new THREE.Vector3(carState.x, carState.y + 1.0, carState.z)
+        : camera.position.clone().add(new THREE.Vector3(0, -1.5, 0));
+
+      const dir = new THREE.Vector3();
+      if (state.mode === 'car') {
+        dir.set(-Math.sin(carState.heading), 0, -Math.cos(carState.heading)).normalize();
+      } else {
+        camera.getWorldDirection(dir);
+      }
+
+      if (w.id === 'emp') {
+        playTone(340, 75, 0.45, 'sine', 0.18);
+        const ring = new THREE.Mesh(
+          new THREE.RingGeometry(1.0, 2.2, 32),
+          new THREE.MeshBasicMaterial({ color: 0xff2e97, side: THREE.DoubleSide, transparent: true, opacity: 0.9 })
+        );
+        ring.position.set(origin.x, 1.0, origin.z);
+        ring.rotation.x = -Math.PI / 2;
+        scene.add(ring);
+        empRings.push({ mesh: ring, age: 0, maxAge: 0.65, maxScale: 22 });
+
+        drones.forEach((d) => {
+          if (d.active && d.mesh.position.distanceTo(origin) < 28) {
+            d.active = false;
+            d.mesh.visible = false;
+            d.respawn = 8;
+            onTargetDestroyed(d.mesh.position);
+          }
+        });
+        crates.forEach((c) => {
+          if (c.active && c.mesh.position.distanceTo(origin) < 24) {
+            c.active = false;
+            c.mesh.visible = false;
+            c.respawn = 10;
+            onTargetDestroyed(c.mesh.position);
+          }
+        });
+        broadcastMpShot('emp', origin, dir);
+        return;
+      }
+
+      const isMissile = w.id === 'missile';
+      playTone(isMissile ? 220 : 780, isMissile ? 90 : 280, isMissile ? 0.28 : 0.11, isMissile ? 'sawtooth' : 'square', 0.1);
+
+      const bolt = new THREE.Mesh(
+        isMissile ? new THREE.CylinderGeometry(0.22, 0.22, 1.5, 8) : new THREE.SphereGeometry(0.32, 8, 8),
+        new THREE.MeshBasicMaterial({ color: w.color })
+      );
+      bolt.position.copy(origin).addScaledVector(dir, 3.2);
+      if (isMissile) {
+        bolt.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir);
+      }
+      scene.add(bolt);
+      projectiles.push({
+        mesh: bolt,
+        vel: dir.clone().multiplyScalar(isMissile ? 115 : 155),
+        life: 1.6,
+        radius: isMissile ? 7.5 : 3.2,
+        isMissile
+      });
+      broadcastMpShot(w.id, origin, dir);
+    }
+
+    function updateWeaponsAndTargets(dt) {
+      weaponCooldownTimer = Math.max(0, weaponCooldownTimer - dt);
+
+      // Rotate & orbit target drones + respawn timers
+      drones.forEach((d) => {
+        if (!d.active) {
+          d.respawn -= dt;
+          if (d.respawn <= 0) {
+            d.active = true;
+            d.mesh.visible = true;
+          }
+          return;
+        }
+        d.angle += d.speed * dt;
+        d.mesh.position.set(
+          d.centerX + Math.cos(d.angle) * d.radius,
+          6.5 + Math.sin(state.elapsed * 3 + d.angle) * 1.1,
+          d.centerZ + Math.sin(d.angle) * d.radius
+        );
+        d.mesh.rotation.y += dt * 3;
+      });
+
+      crates.forEach((c) => {
+        if (!c.active) {
+          c.respawn -= dt;
+          if (c.respawn <= 0) {
+            c.active = true;
+            c.mesh.visible = true;
+          }
+        }
+      });
+
+      // Move projectiles & check hits
+      for (let i = projectiles.length - 1; i >= 0; i--) {
+        const p = projectiles[i];
+        p.life -= dt;
+        p.mesh.position.addScaledVector(p.vel, dt);
+
+        let hit = false;
+        for (const d of drones) {
+          if (d.active && d.mesh.position.distanceTo(p.mesh.position) < p.radius) {
+            d.active = false;
+            d.mesh.visible = false;
+            d.respawn = 8;
+            onTargetDestroyed(d.mesh.position);
+            hit = true;
+            break;
+          }
+        }
+        if (!hit) {
+          for (const c of crates) {
+            if (c.active && c.mesh.position.distanceTo(p.mesh.position) < p.radius) {
+              c.active = false;
+              c.mesh.visible = false;
+              c.respawn = 10;
+              onTargetDestroyed(c.mesh.position);
+              hit = true;
+              break;
+            }
+          }
+        }
+
+        if (hit || p.life <= 0) {
+          if (hit || p.isMissile) spawnExplosion(p.mesh.position, p.isMissile ? 0xff9a3c : 0x00f0ff);
+          scene.remove(p.mesh);
+          projectiles.splice(i, 1);
+        }
+      }
+
+      // Expand & fade EMP / explosion rings
+      for (let i = empRings.length - 1; i >= 0; i--) {
+        const r = empRings[i];
+        r.age += dt;
+        const t = r.age / r.maxAge;
+        const s = 1 + t * r.maxScale;
+        r.mesh.scale.set(s, s, 1);
+        r.mesh.material.opacity = Math.max(0, 1 - t);
+        if (r.age >= r.maxAge) {
+          scene.remove(r.mesh);
+          empRings.splice(i, 1);
+        }
+      }
+    }
+
+    // =========================================================================
+    // 4. OPEN-WORLD CHALLENGES
+    // =========================================================================
+    const CHALLENGES = [
+      {
+        id: 'sprint',
+        title: 'Ocean Boulevard Checkpoint Sprint',
+        desc: 'Drive through 6 neon checkpoints along Vice Beach.',
+        reward: 500,
+        duration: 55,
+        target: 6
+      },
+      {
+        id: 'drift',
+        title: 'Neon Drift & Speed Trial',
+        desc: 'Accumulate 8.0s of drifting or high-speed cornering.',
+        reward: 450,
+        duration: 45,
+        target: 8.0
+      },
+      {
+        id: 'blitz',
+        title: 'Target Drone & Crate Blitz',
+        desc: 'Destroy 6 arcade drones or supply crates with weapons.',
+        reward: 600,
+        duration: 60,
+        target: 6
+      },
+      {
+        id: 'highway',
+        title: 'Highway Stunt & Boost Run',
+        desc: 'Hit 180+ KM/H or boost along the elevated loop.',
+        reward: 500,
+        duration: 45,
+        target: 10.0
+      }
+    ];
+
+    let activeChallenge = null;
+    const checkpointMeshes = [];
+    const cpCoords = [
+      [355, 80], [355, 10], [355, -60], [355, -130], [355, -200], [355, -270]
+    ];
+    cpCoords.forEach(([cx, cz]) => {
+      const ring = new THREE.Mesh(
+        new THREE.TorusGeometry(6.5, 0.45, 10, 28),
+        new THREE.MeshBasicMaterial({ color: 0x00f0ff })
+      );
+      ring.position.set(cx, 3.6, cz);
+      ring.visible = false;
+      scene.add(ring);
+      checkpointMeshes.push(ring);
+    });
+
+    const bannerEl = document.getElementById('challenge-banner');
+    const chTitleEl = document.getElementById('ch-title');
+    const chTimerEl = document.getElementById('ch-timer');
+    const chObjEl = document.getElementById('ch-objective');
+    const chBarEl = document.getElementById('ch-bar-fill');
+
+    function startChallenge(chId) {
+      const def = CHALLENGES.find((c) => c.id === chId);
+      if (!def) return;
+      setMode('car');
+      activeChallenge = {
+        ...def,
+        timeLeft: def.duration,
+        progress: 0
+      };
+      checkpointMeshes.forEach((m, idx) => {
+        m.visible = def.id === 'sprint' && idx === 0;
+      });
+      bannerEl.classList.add('active');
+      document.getElementById('challenges-panel').classList.remove('open');
+      playTone(440, 660, 0.22, 'triangle', 0.14);
+      showToast(`STARTED: ${def.title.toUpperCase()}`);
+    }
+
+    function finishChallenge(success) {
+      if (!activeChallenge) return;
+      checkpointMeshes.forEach((m) => { m.visible = false; });
+      if (success) {
+        state.cash += activeChallenge.reward;
+        document.getElementById('cash-val').textContent = state.cash;
+        playTone(587, 880, 0.35, 'triangle', 0.16);
+        showToast(`COMPLETE! +$${activeChallenge.reward}`);
+      } else {
+        playTone(260, 130, 0.3, 'sawtooth', 0.12);
+        showToast('CHALLENGE TIME EXPIRED');
+      }
+      activeChallenge = null;
+      bannerEl.classList.remove('active');
+    }
+
+    function updateChallenge(dt, kmh, boosting) {
+      if (!activeChallenge) return;
+      activeChallenge.timeLeft -= dt;
+
+      if (activeChallenge.id === 'sprint') {
+        const idx = Math.min(checkpointMeshes.length - 1, Math.floor(activeChallenge.progress));
+        const cp = cpCoords[idx];
+        checkpointMeshes.forEach((m, i) => { m.visible = i === idx; });
+        if (Math.hypot(carState.x - cp[0], carState.z - cp[1]) < 11) {
+          activeChallenge.progress += 1;
+          playTone(620, 920, 0.14, 'sine', 0.12);
+        }
+      } else if (activeChallenge.id === 'drift') {
+        if (Math.abs(carState.speed) > 16 && (keys['KeyA'] || keys['KeyD'] || keys['ArrowLeft'] || keys['ArrowRight'])) {
+          activeChallenge.progress = Math.min(activeChallenge.target, activeChallenge.progress + dt * 1.4);
+        }
+      } else if (activeChallenge.id === 'highway') {
+        if (kmh >= 175 || boosting) {
+          activeChallenge.progress = Math.min(activeChallenge.target, activeChallenge.progress + dt * 1.6);
+        }
+      }
+
+      if (activeChallenge.progress >= activeChallenge.target) {
+        finishChallenge(true);
+        return;
+      }
+      if (activeChallenge.timeLeft <= 0) {
+        finishChallenge(false);
+        return;
+      }
+
+      chTitleEl.textContent = activeChallenge.title;
+      chTimerEl.textContent = `${Math.max(0, activeChallenge.timeLeft).toFixed(1)}s`;
+      chObjEl.textContent = `${activeChallenge.desc} (${activeChallenge.progress.toFixed(1)} / ${activeChallenge.target})`;
+      chBarEl.style.width = `${Math.min(100, (activeChallenge.progress / activeChallenge.target) * 100)}%`;
+    }
+
+    function renderChallengesUI() {
+      const list = document.getElementById('challenges-list');
+      list.innerHTML = '';
+      CHALLENGES.forEach((c) => {
+        const row = document.createElement('div');
+        row.className = 'ch-item';
+        row.innerHTML = `
+          <div>
+            <div class="veh-name">${c.title} <span style="color:var(--neon-sun)">+$${c.reward}</span></div>
+            <div class="veh-desc" style="margin:0">${c.desc} (${c.duration}s)</div>
+          </div>
+          <button class="btn-pill active" type="button">START</button>
+        `;
+        row.querySelector('button').addEventListener('click', () => startChallenge(c.id));
+        list.appendChild(row);
+      });
+    }
+
+    // =========================================================================
+    // 3. ONLINE MULTIPLAYER (BROADCASTCHANNEL + WEBRTC P2P + CONVOY RACERS)
+    // =========================================================================
+    const remotePlayers = new Map(); // id -> { name, group, x, z, heading, vehicleId, color }
+    let bcChannel = null;
+    let peerConn = null;
+    let dataChannel = null;
+    const clientId = 'P_' + Math.random().toString(36).slice(2, 7).toUpperCase();
+
+    function createRemoteCarMesh(vehicleId, colorHex, labelText) {
+      const g = new THREE.Group();
+      const holder = new THREE.Group();
+      buildVehicleMesh(holder, vehicleId || 'palmetto', colorHex || '#00f0ff');
+      g.add(holder);
+
+      // Floating nametag sprite
       const c = document.createElement('canvas');
-      c.width = w;
-      c.height = h;
-      drawFn(c.getContext('2d'), w, h);
+      c.width = 256;
+      c.height = 64;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = 'rgba(10, 9, 24, 0.78)';
+      ctx.fillRect(12, 10, 232, 44);
+      ctx.strokeStyle = colorHex || '#00f0ff';
+      ctx.lineWidth = 3;
+      ctx.strokeRect(12, 10, 232, 44);
+      ctx.font = 'bold 22px Orbitron, sans-serif';
+      ctx.fillStyle = '#ffffff';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(labelText, 128, 33);
       const tex = new THREE.CanvasTexture(c);
-      tex.wrapS = THREE.RepeatWrapping;
-      tex.wrapT = THREE.RepeatWrapping;
-      tex.repeat.set(repeatX, repeatY);
-      tex.anisotropy = 8;
-      return tex;
+      const sprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true }));
+      sprite.position.set(0, 2.7, 0);
+      sprite.scale.set(5.2, 1.3, 1);
+      g.add(sprite);
+      scene.add(g);
+      return g;
+    }
+
+    function upsertRemotePlayer(id, data) {
+      if (id === clientId) return;
+      let rp = remotePlayers.get(id);
+      if (!rp) {
+        const mesh = createRemoteCarMesh(data.vehicleId, data.color, data.name || id);
+        rp = { id, name: data.name || id, mesh, x: data.x || 350, z: data.z || 60, heading: data.heading || 0, vehicleId: data.vehicleId, color: data.color };
+        remotePlayers.set(id, rp);
+      }
+      rp.name = data.name || rp.name;
+      rp.x = data.x;
+      rp.z = data.z;
+      rp.heading = data.heading;
+      rp.mesh.position.set(rp.x, 0.3, rp.z);
+      rp.mesh.rotation.y = rp.heading;
+      updateRosterUI();
+    }
+
+    function sendMpPacket(payload) {
+      const msg = JSON.stringify({ ...payload, senderId: clientId, room: state.roomCode });
+      if (bcChannel) {
+        try { bcChannel.postMessage(msg); } catch (_) {}
+      }
+      if (dataChannel && dataChannel.readyState === 'open') {
+        try { dataChannel.send(msg); } catch (_) {}
+      }
+    }
+
+    function handleMpMessage(raw) {
+      try {
+        const data = typeof raw === 'string' ? JSON.parse(raw) : raw;
+        if (!data || data.senderId === clientId) return;
+        if (data.room && data.room !== state.roomCode) return;
+        if (data.type === 'state') {
+          upsertRemotePlayer(data.senderId, data);
+        } else if (data.type === 'shot') {
+          const bolt = new THREE.Mesh(
+            new THREE.SphereGeometry(0.32, 8, 8),
+            new THREE.MeshBasicMaterial({ color: 0xff2e97 })
+          );
+          bolt.position.set(data.ox, data.oy, data.oz);
+          scene.add(bolt);
+          projectiles.push({
+            mesh: bolt,
+            vel: new THREE.Vector3(data.dx, data.dy, data.dz).multiplyScalar(145),
+            life: 1.4,
+            radius: 3.0,
+            isMissile: false
+          });
+        }
+      } catch (_) {}
+    }
+
+    function connectRoom(roomName, callsign) {
+      state.roomCode = (roomName || 'LEONIDA1').toUpperCase().replace(/[^A-Z0-9_-]/g, '') || 'LEONIDA1';
+      state.playerName = (callsign || 'ViceDriver86').trim() || 'ViceDriver86';
+      if (bcChannel) bcChannel.close();
+      bcChannel = new BroadcastChannel('leonida86_mp_' + state.roomCode);
+      bcChannel.onmessage = (ev) => handleMpMessage(ev.data);
+      updateRosterUI();
+      showToast(`ROOM: ${state.roomCode}`);
+      broadcastMpState();
+    }
+
+    function broadcastMpState() {
+      sendMpPacket({
+        type: 'state',
+        name: state.playerName,
+        x: state.mode === 'car' ? carState.x : camera.position.x,
+        z: state.mode === 'car' ? carState.z : camera.position.z,
+        heading: state.mode === 'car' ? carState.heading : 0,
+        vehicleId: state.selectedVehicle,
+        color: state.selectedColor
+      });
+    }
+
+    function broadcastMpShot(wId, origin, dir) {
+      sendMpPacket({
+        type: 'shot',
+        wId,
+        ox: origin.x,
+        oy: origin.y,
+        oz: origin.z,
+        dx: dir.x,
+        dy: dir.y,
+        dz: dir.z
+      });
+    }
+
+    // Optional WebRTC PeerConnection SDP Offer/Answer for cross-device P2P
+    async function createWebRtcOffer() {
+      peerConn = new RTCPeerConnection({ iceServers: [{ urls: 'stun:stun.l.google.com:19302' }] });
+      dataChannel = peerConn.createDataChannel('leonida');
+      dataChannel.onmessage = (e) => handleMpMessage(e.data);
+      dataChannel.onopen = () => { updateRosterUI(); showToast('P2P WEBRTC CONNECTED!'); };
+      const offer = await peerConn.createOffer();
+      await peerConn.setLocalDescription(offer);
+      await new Promise((res) => {
+        if (peerConn.iceGatheringState === 'complete') return res();
+        peerConn.onicegatheringstatechange = () => {
+          if (peerConn.iceGatheringState === 'complete') res();
+        };
+        setTimeout(res, 1200);
+      });
+      document.getElementById('mp-sdp-out').value = JSON.stringify(peerConn.localDescription);
+      showToast('SDP OFFER READY TO COPY');
+    }
+
+    async function acceptWebRtcSdp() {
+      const raw = document.getElementById('mp-sdp-in').value.trim();
+      if (!raw) return;
+      const desc = JSON.parse(raw);
+      if (!peerConn) {
+        peerConn = new RTCPeerConnection({ iceServers: [{ urls: 'stun:stun.l.google.com:19302' }] });
+        peerConn.ondatachannel = (ev) => {
+          dataChannel = ev.channel;
+          dataChannel.onmessage = (e) => handleMpMessage(e.data);
+          dataChannel.onopen = () => { updateRosterUI(); showToast('P2P WEBRTC CONNECTED!'); };
+        };
+      }
+      await peerConn.setRemoteDescription(desc);
+      if (desc.type === 'offer') {
+        const ans = await peerConn.createAnswer();
+        await peerConn.setLocalDescription(ans);
+        await new Promise((res) => {
+          if (peerConn.iceGatheringState === 'complete') return res();
+          peerConn.onicegatheringstatechange = () => {
+            if (peerConn.iceGatheringState === 'complete') res();
+          };
+          setTimeout(res, 1200);
+        });
+        document.getElementById('mp-sdp-out').value = JSON.stringify(peerConn.localDescription);
+        showToast('SDP ANSWER GENERATED');
+      }
+    }
+
+    // Convoy Racers (so players can test multi-car racing/combat immediately even solo)
+    const convoyRacers = [
+      { id: 'BOT_KAI', name: 'KAI [CONVOY]', vehicleId: 'valkyrie', color: '#ff9a3c', angle: 0, radius: 195, cx: 40, cz: 0, speed: 0.24 },
+      { id: 'BOT_LUNA', name: 'LUNA [CONVOY]', vehicleId: 'palmetto', color: '#a855f7', angle: 2.1, radius: 195, cx: 40, cz: 0, speed: 0.22 }
+    ];
+
+    function updateConvoyRacers(dt) {
+      convoyRacers.forEach((bot) => {
+        if (!state.convoyEnabled) {
+          const existing = remotePlayers.get(bot.id);
+          if (existing) {
+            scene.remove(existing.mesh);
+            remotePlayers.delete(bot.id);
+          }
+          return;
+        }
+        bot.angle += bot.speed * dt;
+        const bx = bot.cx + Math.cos(bot.angle) * bot.radius;
+        const bz = bot.cz + Math.sin(bot.angle) * bot.radius;
+        const heading = -bot.angle;
+        upsertRemotePlayer(bot.id, { name: bot.name, x: bx, z: bz, heading, vehicleId: bot.vehicleId, color: bot.color });
+      });
+    }
+
+    function updateRosterUI() {
+      const names = [state.playerName];
+      remotePlayers.forEach((rp) => names.push(rp.name));
+      const p2pStatus = dataChannel && dataChannel.readyState === 'open' ? ' • P2P: LIVE' : '';
+      document.getElementById('mp-roster').textContent =
+        `Room: ${state.roomCode}${p2pStatus} • Active (${names.length}): ${names.join(', ')}`;
+    }
+
+    function toggleDrawer(panelId) {
+      document.querySelectorAll('.drawer-panel').forEach((p) => {
+        if (p.id === panelId) p.classList.toggle('open');
+        else p.classList.remove('open');
+      });
+    }
+
+    document.getElementById('open-garage').addEventListener('click', () => toggleDrawer('garage-panel'));
+    document.getElementById('open-challenges').addEventListener('click', () => toggleDrawer('challenges-panel'));
+    document.getElementById('open-mp').addEventListener('click', () => toggleDrawer('mp-panel'));
+    document.querySelectorAll('[data-close]').forEach((btn) => {
+      btn.addEventListener('click', () => document.getElementById(btn.dataset.close).classList.remove('open'));
+    });
+
+    document.getElementById('audio-toggle').addEventListener('click', (e) => {
+      audioEnabled = !audioEnabled;
+      e.target.textContent = `AUDIO: ${audioEnabled ? 'ON' : 'OFF'}`;
+      if (!audioEnabled) engineGain.gain.value = 0;
+    });
+
+    document.getElementById('mp-connect-btn').addEventListener('click', () => {
+      connectRoom(document.getElementById('mp-room').value, document.getElementById('mp-name').value);
+    });
+    document.getElementById('mp-convoy-btn').addEventListener('click', (e) => {
+      state.convoyEnabled = !state.convoyEnabled;
+      e.target.textContent = `CONVOY RACERS: ${state.convoyEnabled ? 'ON' : 'OFF'}`;
+      updateRosterUI();
+    });
+    document.getElementById('mp-offer-btn').addEventListener('click', createWebRtcOffer);
+    document.getElementById('mp-answer-btn').addEventListener('click', acceptWebRtcSdp);
+
+    renderGarageUI();
+    renderChallengesUI();
+    connectRoom(state.roomCode, state.playerName);
+
+    // =========================================================================
+    // DISTRICT DETECTION & UI BINDINGS
+    // =========================================================================
+    const districtNameEl = document.getElementById('district-name');
+    const modeDroneBtn = document.getElementById('mode-drone');
+    const modeCarBtn = document.getElementById('mode-car');
+    const speedCardEl = document.getElementById('speed-card');
+    const weaponDockEl = document.getElementById('weapon-dock');
+    const speedValueEl = document.getElementById('speed-value');
+    const controlsHintEl = document.getElementById('controls-hint');
+
+    function getDistrict(x, z) {
+      if (Math.hypot(x - 50, z) < 96) return 'STARFISH ISLAND';
+      if (x > 220) return 'VICE BEACH';
+      if (x > -125 && x <= 220) return 'BAYSIDE WATERWAY';
+      if (z > 250) return 'MARINA & PORT';
+      if (z < -210) return 'LITTLE CUBA & PARK';
+      return 'DOWNTOWN LEONIDA';
+    }
+
+    function setMode(m) {
+      state.mode = m;
+      modeDroneBtn.classList.toggle('active', m === 'drone');
+      modeCarBtn.classList.toggle('active', m === 'car');
+      speedCardEl.classList.toggle('visible', m === 'car');
+      weaponDockEl.classList.toggle('visible', m === 'car');
+      controls.enabled = (m === 'drone');
+      if (m !== 'car') engineGain.gain.value = 0;
+      controlsHintEl.innerHTML = m === 'drone'
+        ? '<span><span class="kbd">WASD</span>Fly</span><span><span class="kbd">Q/E</span>Up/Down</span><span><span class="kbd">SHIFT</span>Boost</span><span><span class="kbd">SPACE</span>Fire</span>'
+        : '<span><span class="kbd">WASD</span>Drive</span><span><span class="kbd">SHIFT</span>Turbo</span><span><span class="kbd">1-3/SPACE</span>Weapons</span>';
     }
 
     const texAsphaltV = makeCanvasTex(512, 512, (ctx, w, h) => {
@@ -665,81 +2220,60 @@
       metalness: 0.14,
       clearcoat: 0.9,
       clearcoatRoughness: 0.15
-    });
-    const ocean = new THREE.Mesh(new THREE.PlaneGeometry(2400, 2400), waterMat);
-    ocean.rotation.x = -Math.PI / 2;
-    ocean.position.y = -1.6;
-    scene.add(ocean);
-
-    const concreteMat = new THREE.MeshStandardMaterial({ map: texConcrete, roughness: 0.88 });
-    const sandMat = new THREE.MeshStandardMaterial({ map: texSand, roughness: 0.95 });
-    const grassMat = new THREE.MeshStandardMaterial({ map: texGrass, roughness: 0.92 });
-    const roadMat = new THREE.MeshStandardMaterial({ map: texAsphaltV, roughness: 0.8 });
-
-    // 1. Mainland (Downtown + Little Cuba + Port South)
-    const mainland = new THREE.Mesh(new THREE.BoxGeometry(530, 3.2, 1080), new THREE.MeshStandardMaterial({ color: 0x262235, roughness: 0.94 }));
-    mainland.position.set(-385, -1.6, -20);
-    mainland.receiveShadow = true;
-    scene.add(mainland);
-
-    // 2. Vice Beach Barrier Island (East)
-    const beachIsland = new THREE.Mesh(new THREE.BoxGeometry(190, 3.0, 960), new THREE.MeshStandardMaterial({ color: 0x2c293c, roughness: 0.92 }));
-    beachIsland.position.set(315, -1.5, 0);
-    beachIsland.receiveShadow = true;
-    scene.add(beachIsland);
-
-    // Golden Beach Sand Strip
-    const sandStrip = new THREE.Mesh(new THREE.BoxGeometry(116, 3.05, 960), sandMat);
-    sandStrip.position.set(458, -1.48, 0);
-    sandStrip.receiveShadow = true;
-    scene.add(sandStrip);
-
-    // 3. Starfish Island (Center of Intercoastal Waterway)
-    const starfishBase = new THREE.Mesh(new THREE.CylinderGeometry(86, 94, 3.2, 32), grassMat);
-    starfishBase.position.set(50, -1.6, 0);
-    starfishBase.receiveShadow = true;
-    scene.add(starfishBase);
-
-    // White seawall ring around Starfish Island
-    const seawall = new THREE.Mesh(new THREE.TorusGeometry(87, 1.4, 8, 40), concreteMat);
-    seawall.rotation.x = Math.PI / 2;
-    seawall.position.set(50, 0.1, 0);
-    scene.add(seawall);
-
-    // =========================================================================
-    // 1. VICE BEACH: OCEAN DRIVE, ART DECO HOTELS, PIER, LIFEGUARD TOWERS
-    // =========================================================================
-    // Ocean Drive Boulevard
-    const oceanDrive = new THREE.Mesh(new THREE.PlaneGeometry(24, 920), roadMat);
-    oceanDrive.rotation.x = -Math.PI / 2;
-    oceanDrive.position.set(355, 0.06, 0);
-    oceanDrive.receiveShadow = true;
-    scene.add(oceanDrive);
-
-    // Wooden Beachfront Boardwalk
-    const boardwalkMat = new THREE.MeshStandardMaterial({ color: 0x8f623c, roughness: 0.86 });
-    const boardwalk = new THREE.Mesh(new THREE.BoxGeometry(14, 0.5, 900), boardwalkMat);
-    boardwalk.position.set(398, 0.18, 0);
-    boardwalk.receiveShadow = true;
-    scene.add(boardwalk);
-
-    // Wooden Pier extending into the ocean with warm string lights
-    const pier = new THREE.Mesh(new THREE.BoxGeometry(128, 0.8, 18), boardwalkMat);
-    pier.position.set(564, 2.2, 40);
+    // Wooden Pier extending into the ocean with warm string lights + Rotating Ferris Wheel
+    const pier = new THREE.Mesh(new THREE.BoxGeometry(156, 0.9, 22), boardwalkMat);
+    pier.position.set(578, 2.2, 40);
     pier.castShadow = true;
     scene.add(pier);
-    for (let px = 508; px <= 622; px += 19) {
-      [-7, 7].forEach((pz) => {
-        const post = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.55, 7, 8), new THREE.MeshStandardMaterial({ color: 0x5c3d24 }));
+    for (let px = 508; px <= 648; px += 20) {
+      [-9, 9].forEach((pz) => {
+        const post = new THREE.Mesh(new THREE.CylinderGeometry(0.48, 0.6, 7.5, 8), new THREE.MeshStandardMaterial({ color: 0x5c3d24 }));
         post.position.set(px, 0.5, 40 + pz);
         scene.add(post);
-        const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.45, 8, 8), new THREE.MeshBasicMaterial({ color: 0xffd27a }));
-        bulb.position.set(px, 4.4, 40 + pz);
+        const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.48, 8, 8), new THREE.MeshBasicMaterial({ color: 0xffd27a }));
+        bulb.position.set(px, 4.7, 40 + pz);
         scene.add(bulb);
       });
     }
 
-    // Art Deco Hotels along Ocean Drive
+    // Rotating Glowing Ferris Wheel on the Pier
+    const ferrisGroup = new THREE.Group();
+    ferrisGroup.position.set(618, 26, 40);
+    const wheelRim = new THREE.Mesh(
+      new THREE.TorusGeometry(18, 0.7, 10, 36),
+      new THREE.MeshBasicMaterial({ color: 0xff2e97 })
+    );
+    const innerRim = new THREE.Mesh(
+      new THREE.TorusGeometry(12, 0.45, 8, 24),
+      new THREE.MeshBasicMaterial({ color: 0x00f0ff })
+    );
+    const hub = new THREE.Mesh(
+      new THREE.CylinderGeometry(2.2, 2.2, 4.5, 16),
+      new THREE.MeshStandardMaterial({ color: 0xffffff, metalness: 0.6, roughness: 0.25 })
+    );
+    hub.rotation.x = Math.PI / 2;
+    ferrisGroup.add(wheelRim, innerRim, hub);
+    const spokeMat = new THREE.MeshBasicMaterial({ color: 0xffe08a });
+    const gondolaMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.3 });
+    for (let i = 0; i < 12; i++) {
+      const ang = (i / 12) * Math.PI * 2;
+      const spoke = new THREE.Mesh(new THREE.BoxGeometry(0.28, 36, 0.28), spokeMat);
+      spoke.rotation.z = ang;
+      ferrisGroup.add(spoke);
+      const pod = new THREE.Mesh(new THREE.BoxGeometry(2.2, 2.2, 2.6), gondolaMat);
+      pod.position.set(Math.cos(ang) * 18, Math.sin(ang) * 18, 0);
+      ferrisGroup.add(pod);
+    }
+    scene.add(ferrisGroup);
+    // Ferris wheel A-frame supports
+    [-6, 6].forEach((sz) => {
+      const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.65, 1.0, 28, 8), new THREE.MeshStandardMaterial({ color: 0xdbe2ee }));
+      leg.position.set(618, 13.5, 40 + sz * 0.85);
+      leg.rotation.x = sz > 0 ? -0.18 : 0.18;
+      scene.add(leg);
+    });
+
+    // Art Deco Hotels along Ocean Drive (with awnings & rooftop neon signs)
     const hotelColors = ['#f6b3c6', '#a8f0e4', '#ffd9a8', '#d7c2ff', '#ffe2ec'];
     const hotelNames = ['VICE PALACE', 'OCEAN VIEW', 'COLONY', 'BEACON', 'STARLIGHT', 'SUNSET', 'CORAL', 'LEONIDA'];
     const neonHex = ['#ff2e97', '#00f0ff', '#ff9a3c', '#c77dff'];
@@ -763,8 +2297,16 @@
       hotel.receiveShadow = true;
       scene.add(hotel);
 
-      // Glowing roof trim
+      // Pastel Awning
       const col = neonHex[Math.abs(Math.floor(z / 54)) % neonHex.length];
+      const awning = new THREE.Mesh(
+        new THREE.BoxGeometry(4.5, 0.5, d * 0.72),
+        new THREE.MeshStandardMaterial({ color: col, roughness: 0.4 })
+      );
+      awning.position.set(328, 4.2, z);
+      scene.add(awning);
+
+      // Glowing roof trim
       const trim = new THREE.Mesh(
         new THREE.BoxGeometry(w + 0.6, 0.7, d + 0.6),
         new THREE.MeshBasicMaterial({ color: col })
@@ -779,6 +2321,19 @@
       sign.rotation.y = Math.PI / 2;
       scene.add(sign);
     }
+
+    // Beach Volleyball Nets
+    const netMat = new THREE.MeshBasicMaterial({ color: 0xffffff, wireframe: true });
+    [-160, 180].forEach((vz) => {
+      const net = new THREE.Mesh(new THREE.PlaneGeometry(10, 2.2), netMat);
+      net.position.set(468, 2.2, vz);
+      scene.add(net);
+      [-5, 5].forEach((off) => {
+        const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.15, 3.6, 6), new THREE.MeshStandardMaterial({ color: 0xdddddd }));
+        pole.position.set(468 + off, 1.8, vz);
+        scene.add(pole);
+      });
+    });
 
     // Lifeguard Towers & Beach Umbrellas (InstancedMesh)
     const towerColors = [0xff5c8a, 0x00d9e8, 0xffd166, 0x9b5de5];
@@ -815,7 +2370,7 @@
     scene.add(instUmb);
 
     // =========================================================================
-    // 2. DOWNTOWN LEONIDA: SKYSCRAPERS, HELIPADS, SKYBRIDGES & PLAZA
+    // 2. DOWNTOWN LEONIDA: SKYSCRAPERS, HELIPADS, BLINKING BEACONS & PLAZA
     // =========================================================================
     const dtTex = createFacadeTex('#222e4a', '#ffe3a8', 18, 9);
     const dtMat = new THREE.MeshStandardMaterial({
@@ -827,6 +2382,7 @@
       emissiveIntensity: 0.58
     });
 
+    const aviationBeacons = [];
     const skyscrapers = [];
     for (let x = -195; x >= -510; x -= 66) {
       for (let z = -195; z <= 185; z += 66) {
@@ -848,17 +2404,31 @@
       dummy.updateMatrix();
       instSky.setMatrixAt(i, dummy.matrix);
 
-      // Add stepped crown or helipad on tallest towers
+      // Add stepped crown, helipad & blinking red aviation light on tallest towers
       if (b.h > 110) {
         const crown = new THREE.Mesh(new THREE.BoxGeometry(b.w * 0.65, 14, b.d * 0.65), dtMat);
         crown.position.set(b.x, b.h + 7, b.z);
         scene.add(crown);
+        const helipad = new THREE.Mesh(
+          new THREE.RingGeometry(4.5, 6.2, 24),
+          new THREE.MeshBasicMaterial({ color: 0xffd166, side: THREE.DoubleSide })
+        );
+        helipad.rotation.x = -Math.PI / 2;
+        helipad.position.set(b.x, b.h + 14.15, b.z);
+        scene.add(helipad);
         const antenna = new THREE.Mesh(
           new THREE.CylinderGeometry(0.3, 0.5, 24, 6),
-          new THREE.MeshBasicMaterial({ color: 0xff2e97 })
+          new THREE.MeshBasicMaterial({ color: 0xcbd5e1 })
         );
         antenna.position.set(b.x, b.h + 26, b.z);
         scene.add(antenna);
+        const beacon = new THREE.Mesh(
+          new THREE.SphereGeometry(0.95, 8, 8),
+          new THREE.MeshBasicMaterial({ color: 0xff2244 })
+        );
+        beacon.position.set(b.x, b.h + 38.5, b.z);
+        scene.add(beacon);
+        aviationBeacons.push(beacon);
       }
     });
     scene.add(instSky);
@@ -881,88 +2451,7 @@
     });
 
     // =========================================================================
-    // 3. BAYSIDE BRIDGES & CAUSEWAY
-    // =========================================================================
-    function buildBridge(xStart, xEnd, zPos, width = 22, arched = true) {
-      const len = Math.abs(xEnd - xStart);
-      const midX = (xStart + xEnd) / 2;
-      const deckMat = new THREE.MeshStandardMaterial({ map: texAsphaltV, roughness: 0.82 });
-      const deck = new THREE.Mesh(new THREE.BoxGeometry(len, 1.8, width), deckMat);
-      deck.position.set(midX, 4.2, zPos);
-      deck.castShadow = true;
-      deck.receiveShadow = true;
-      scene.add(deck);
-
-      // Guardrails
-      [-1, 1].forEach((side) => {
-        const rail = new THREE.Mesh(new THREE.BoxGeometry(len, 1.4, 0.8), new THREE.MeshStandardMaterial({ color: 0xdbe2ee }));
-        rail.position.set(midX, 5.6, zPos + side * (width / 2 - 0.5));
-        scene.add(rail);
-      });
-
-      // Suspension Arches & Lights
-      if (arched) {
-        const archMat = new THREE.MeshStandardMaterial({ color: 0xf4f6f8, metalness: 0.4, roughness: 0.35 });
-        const glowMat = new THREE.MeshBasicMaterial({ color: 0x00f0ff });
-        [-1, 1].forEach((side) => {
-          const arch = new THREE.Mesh(new THREE.TorusGeometry(len * 0.24, 1.4, 8, 28, Math.PI), archMat);
-          arch.position.set(midX, 4.8, zPos + side * (width / 2));
-          scene.add(arch);
-
-          const neonArch = new THREE.Mesh(new THREE.TorusGeometry(len * 0.24, 0.45, 6, 28, Math.PI), glowMat);
-          neonArch.position.set(midX, 5.2, zPos + side * (width / 2 + 0.6));
-          scene.add(neonArch);
-        });
-      }
-
-      // Support Pillars
-      for (let px = xStart + 40; px < xEnd; px += 60) {
-        const pillar = new THREE.Mesh(new THREE.CylinderGeometry(2.6, 3.2, 16, 10), concreteMat);
-        pillar.position.set(px, -3.5, zPos);
-        scene.add(pillar);
-      }
-    }
-
-    // Main Causeway connecting Mainland -> Starfish Island -> Vice Beach
-    buildBridge(-130, -30, 0, 24, true);
-    buildBridge(130, 230, 0, 24, true);
-    // North Bayside Bridge
-    buildBridge(-130, 230, -280, 22, true);
-    // South Harbor Bridge
-    buildBridge(-130, 230, 260, 22, false);
-
-    // =========================================================================
-    // 4. LITTLE CUBA / MID-TOWN & CITY PARK (NORTH-WEST)
-    // =========================================================================
-    const parkGrass = new THREE.Mesh(new THREE.BoxGeometry(190, 0.4, 190), grassMat);
-    parkGrass.position.set(-410, 0.15, -340);
-    parkGrass.receiveShadow = true;
-    scene.add(parkGrass);
-
-    // Park Pond
-    const pond = new THREE.Mesh(new THREE.CircleGeometry(38, 28), new THREE.MeshBasicMaterial({ color: 0x0e8da8 }));
-    pond.rotation.x = -Math.PI / 2;
-    pond.position.set(-410, 0.38, -340);
-    scene.add(pond);
-
-    // Little Cuba Colorful Stucco Buildings
-    const cubaColors = [0xffa987, 0xffd166, 0x80ed99, 0x72efdd, 0xf7a8b8];
-    for (let x = -220; x >= -520; x -= 48) {
-      for (let z = -250; z >= -460; z -= 48) {
-        if (x < -315 && x > -505 && z < -245 && z > -435) continue; // Keep park clear
-        const h = 10 + Math.random() * 14;
-        const m = new THREE.Mesh(
-          new THREE.BoxGeometry(28, h, 26),
-          new THREE.MeshStandardMaterial({ color: cubaColors[Math.abs(Math.floor(x + z)) % cubaColors.length], roughness: 0.78 })
-        );
-        m.position.set(x, h / 2, z);
-        m.castShadow = true;
-        scene.add(m);
-      }
-    }
-
-    // =========================================================================
-    // 5. STARFISH ISLAND: LUXURY VILLAS & POOLS
+    // 5. STARFISH ISLAND: LUXURY VILLAS, POOLS & MOORED YACHTS
     // =========================================================================
     const villaCoords = [
       [50, -48], [50, 48], [0, -32], [100, -32], [0, 32], [100, 32]
@@ -979,6 +2468,39 @@
       pool.position.set(vx, 0.12, vz + (vz > 0 ? 13 : -13));
       scene.add(pool);
     });
+
+    // Procedural Moored Yachts around Starfish Island & Marina
+    function addYacht(yx, yz, rotY = 0) {
+      const y = new THREE.Group();
+      const hull = new THREE.Mesh(
+        new THREE.BoxGeometry(5.2, 2.2, 16),
+        new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.25, metalness: 0.1 })
+      );
+      hull.position.y = 0.2;
+      const deck = new THREE.Mesh(
+        new THREE.BoxGeometry(4.2, 1.8, 9),
+        new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.15 })
+      );
+      deck.position.set(0, 1.8, -0.5);
+      const accent = new THREE.Mesh(
+        new THREE.BoxGeometry(5.4, 0.35, 16.2),
+        new THREE.MeshBasicMaterial({ color: 0x00f0ff })
+      );
+      accent.position.y = 0.9;
+      y.add(hull, deck, accent);
+      y.position.set(yx, -0.6, yz);
+      y.rotation.y = rotY;
+      scene.add(y);
+      return y;
+    }
+    const yachts = [
+      addYacht(150, -56, 0.25),
+      addYacht(146, 58, -0.35),
+      addYacht(-56, 62, 0.4),
+      addYacht(-95, 340, Math.PI / 2),
+      addYacht(-95, 385, Math.PI / 2),
+      addYacht(-95, 430, Math.PI / 2)
+    ];
 
     // =========================================================================
     // 6. LEONIDA MARINA & PORT (SOUTH): CONTAINERS, CRANES & LIGHTHOUSE
@@ -1011,24 +2533,24 @@
     [-360, -240].forEach((cx) => {
       const crane = new THREE.Group();
       const legMat = new THREE.MeshStandardMaterial({ color: 0xff9a3c, metalness: 0.5, roughness: 0.4 });
-      const leg1 = new THREE.Mesh(new THREE.BoxGeometry(2.8, 42, 2.8), legMat);
-      leg1.position.set(0, 21, -8);
-      const leg2 = new THREE.Mesh(new THREE.BoxGeometry(2.8, 42, 2.8), legMat);
-      leg2.position.set(0, 21, 8);
-      const boom = new THREE.Mesh(new THREE.BoxGeometry(62, 3, 4), legMat);
-      boom.position.set(16, 40, 0);
-      crane.add(leg1, leg2, boom);
-      crane.position.set(cx, 0, 455);
-      scene.add(crane);
-    });
-
-    // Lighthouse at Bay Entrance
+    // Lighthouse at Bay Entrance with Rotating Light Beam
     const lh = new THREE.Group();
     const lhBody = new THREE.Mesh(new THREE.CylinderGeometry(3.2, 5.5, 36, 12), new THREE.MeshStandardMaterial({ color: 0xfafafa }));
     lhBody.position.y = 18;
+    const lhStripe1 = new THREE.Mesh(new THREE.CylinderGeometry(3.9, 4.3, 7, 12), new THREE.MeshStandardMaterial({ color: 0xe63946 }));
+    lhStripe1.position.y = 12;
+    const lhStripe2 = new THREE.Mesh(new THREE.CylinderGeometry(3.5, 3.8, 7, 12), new THREE.MeshStandardMaterial({ color: 0xe63946 }));
+    lhStripe2.position.y = 26;
     const lhTop = new THREE.Mesh(new THREE.CylinderGeometry(3.8, 3.8, 4, 12), new THREE.MeshBasicMaterial({ color: 0xffde59 }));
     lhTop.position.y = 37;
-    lh.add(lhBody, lhTop);
+    const lhBeamGroup = new THREE.Group();
+    lhBeamGroup.position.y = 37;
+    const beamMat = new THREE.MeshBasicMaterial({ color: 0xffe885, transparent: true, opacity: 0.22, depthWrite: false, side: THREE.DoubleSide });
+    const beamCone = new THREE.Mesh(new THREE.ConeGeometry(16, 120, 14, 1, true), beamMat);
+    beamCone.rotation.z = Math.PI / 2;
+    beamCone.position.x = 60;
+    lhBeamGroup.add(beamCone);
+    lh.add(lhBody, lhStripe1, lhStripe2, lhTop, lhBeamGroup);
     lh.position.set(220, 0, 450);
     scene.add(lh);
 
@@ -1205,21 +2727,21 @@
 
       // Bridges
       mctx.strokeStyle = '#9aa0b8';
-      mctx.lineWidth = 4;
-      [0, -280, 260].forEach((bz) => {
+      // Traffic Blips (amber dots)
+      mctx.fillStyle = '#facc15';
+      for (const npc of npcCars) {
         mctx.beginPath();
-        mctx.moveTo(mapX(-130), mapY(bz));
-        mctx.lineTo(mapX(230), mapY(bz));
-        mctx.stroke();
-      });
+        mctx.arc(mapX(npc.x), mapY(npc.z), 2.4, 0, Math.PI * 2);
+        mctx.fill();
+      }
 
-      // District Labels
-      mctx.fillStyle = 'rgba(255,255,255,0.72)';
-      mctx.font = 'bold 10px Inter, sans-serif';
-      mctx.fillText('DOWNTOWN', mapX(-460), mapY(-20));
-      mctx.fillText('PARK', mapX(-440), mapY(-340));
-      mctx.fillText('PORT', mapX(-330), mapY(380));
-      mctx.fillText('BEACH', mapX(300), mapY(-20));
+      // Remote / Convoy Blips (magenta/cyan dots)
+      remotePlayers.forEach((rp) => {
+        mctx.fillStyle = rp.color || '#ff2e97';
+        mctx.beginPath();
+        mctx.arc(mapX(rp.x), mapY(rp.z), 4.0, 0, Math.PI * 2);
+        mctx.fill();
+      });
 
       // Arrow
       mctx.save();
@@ -1238,6 +2760,11 @@
     // =========================================================================
     // MAIN LOOP
     // =========================================================================
+    const fpsEl = document.getElementById('fps-val');
+    const coordsEl = document.getElementById('coords-val');
+    let fpsFrames = 0;
+    let fpsTimer = 0;
+    let mpSyncTimer = 0;
     const clock = new THREE.Clock();
     const fwd = new THREE.Vector3();
     const right = new THREE.Vector3();
@@ -1247,8 +2774,31 @@
       const dt = Math.min(clock.getDelta(), 0.05);
       state.elapsed += dt;
 
+      // Animated water, Ferris wheel, lighthouse beam, yacht bobbing & aviation beacons
       texWater.offset.y += dt * 0.06;
       texWater.offset.x = Math.sin(state.elapsed * 0.35) * 0.04;
+      ferrisGroup.rotation.z += dt * 0.22;
+      lhBeamGroup.rotation.y += dt * 0.9;
+      yachts.forEach((y, i) => {
+        y.position.y = -0.6 + Math.sin(state.elapsed * 1.6 + i) * 0.18;
+      });
+      const blinkOn = Math.sin(state.elapsed * 4.2) > 0;
+      aviationBeacons.forEach((b) => { b.visible = blinkOn; });
+
+      updateNpcTraffic(dt);
+      updateWeaponsAndTargets(dt);
+      updateConvoyRacers(dt);
+
+      fpsFrames++;
+      fpsTimer += dt;
+      if (fpsTimer >= 0.5) {
+        fpsEl.textContent = Math.round(fpsFrames / fpsTimer);
+        fpsFrames = 0;
+        fpsTimer = 0;
+      }
+
+      let currentKmh = 0;
+      let isBoosting = false;
 
       if (state.mode === 'drone') {
         const flySpeed = (keys['ShiftLeft'] || keys['ShiftRight'] ? 160 : 68) * dt;
@@ -1273,18 +2823,20 @@
         camera.position.y = Math.max(3, camera.position.y);
         controls.update();
 
+        coordsEl.textContent = `X: ${Math.round(camera.position.x)} Z: ${Math.round(camera.position.z)}`;
         districtNameEl.textContent = getDistrict(camera.position.x, camera.position.z);
         drawMinimap(camera.position.x, camera.position.z, Math.atan2(-fwd.x, -fwd.z));
       } else {
-        const turbo = keys['ShiftLeft'] || keys['ShiftRight'];
-        const maxSpd = turbo ? 72 : 46;
-        if (keys['KeyW'] || keys['ArrowUp']) carState.speed += (turbo ? 48 : 30) * dt;
-        else if (keys['KeyS'] || keys['ArrowDown']) carState.speed -= 34 * dt;
-        else carState.speed *= Math.pow(0.3, dt);
+        const spec = VEHICLE_SPECS[state.selectedVehicle] || VEHICLE_SPECS.valkyrie;
+        isBoosting = Boolean(keys['ShiftLeft'] || keys['ShiftRight']);
+        const maxSpd = isBoosting ? spec.topSpeed * 1.28 : spec.topSpeed;
+        if (keys['KeyW'] || keys['ArrowUp']) carState.speed += spec.accel * dt;
+        else if (keys['KeyS'] || keys['ArrowDown']) carState.speed -= spec.accel * 0.78 * dt;
+        else carState.speed *= Math.pow(0.32, dt);
 
-        carState.speed = THREE.MathUtils.clamp(carState.speed, -18, maxSpd);
+        carState.speed = THREE.MathUtils.clamp(carState.speed, -20, maxSpd);
         const steer = ((keys['KeyA'] || keys['ArrowLeft']) ? 1 : 0) - ((keys['KeyD'] || keys['ArrowRight']) ? 1 : 0);
-        carState.heading += steer * 2.1 * Math.min(Math.abs(carState.speed) / 14, 1) * (carState.speed >= 0 ? 1 : -1) * dt;
+        carState.heading += steer * spec.turn * Math.min(Math.abs(carState.speed) / 14, 1) * (carState.speed >= 0 ? 1 : -1) * dt;
 
         const fx = -Math.sin(carState.heading);
         const fz = -Math.cos(carState.heading);
@@ -1292,13 +2844,37 @@
         carState.z += fz * carState.speed * dt;
         car.position.set(carState.x, carState.y, carState.z);
         car.rotation.y = carState.heading;
+        nitroFlame.visible = isBoosting && Math.abs(carState.speed) > 8;
+
+        // Engine Web Audio pitch
+        if (audioEnabled && audioCtx.state === 'running') {
+          const spdRatio = Math.abs(carState.speed) / spec.topSpeed;
+          engineOsc.frequency.setTargetAtTime(spec.pitchBase + spdRatio * 135 + (isBoosting ? 35 : 0), audioCtx.currentTime, 0.05);
+          engineGain.gain.setTargetAtTime(0.03 + spdRatio * 0.06, audioCtx.currentTime, 0.08);
+        }
+
+        const targetFov = isBoosting ? 68 : 58;
+        if (Math.abs(camera.fov - targetFov) > 0.05) {
+          camera.fov += (targetFov - camera.fov) * Math.min(1, dt * 8);
+          camera.updateProjectionMatrix();
+        }
 
         camera.position.lerp(new THREE.Vector3(carState.x - fx * 12, carState.y + 5.6, carState.z - fz * 12), 1 - Math.exp(-dt * 8));
         camera.lookAt(carState.x + fx * 14, carState.y + 1.8, carState.z + fz * 14);
 
-        speedValueEl.textContent = Math.round(Math.abs(carState.speed) * 4);
+        currentKmh = Math.round(Math.abs(carState.speed) * 3.6);
+        coordsEl.textContent = `X: ${Math.round(carState.x)} Z: ${Math.round(carState.z)}`;
+        speedValueEl.textContent = currentKmh;
         districtNameEl.textContent = getDistrict(carState.x, carState.z);
         drawMinimap(carState.x, carState.z, carState.heading);
+      }
+
+      updateChallenge(dt, currentKmh, isBoosting);
+
+      mpSyncTimer += dt;
+      if (mpSyncTimer >= 0.08) {
+        mpSyncTimer = 0;
+        broadcastMpState();
       }
 
       composer.render();
