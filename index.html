@@ -1,199 +1,1318 @@
-<!doctype html>
-<html lang="de">
+<!DOCTYPE html>
+<html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>VICE COAST — Open World Drive</title>
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Mono:wght@400;500&display=swap');
-:root{--cyan:#54f4e8;--pink:#ff4e9b;--gold:#ffbd75}
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#090c20;color:#fff;font-family:'Barlow Condensed',sans-serif}
-canvas#game{display:block;width:100%;height:100%;touch-action:none}
-#vignette{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 45%,#08091b88 100%);z-index:2}
-#hud{position:fixed;inset:0;pointer-events:none;z-index:3}
-.brand{position:absolute;top:24px;left:28px;font-size:13px;letter-spacing:5px;color:#ffffffa8;font-weight:700}
-.brand b{color:var(--cyan);font-size:17px;letter-spacing:3px}
-#stars{position:absolute;right:28px;top:22px;font-size:25px;letter-spacing:4px;color:#ffffff35;text-shadow:0 0 12px #ff4e9b55}
-#stars .on{color:#ffdc76;text-shadow:0 0 14px #ffb13b}
-#speedbox{position:absolute;right:28px;bottom:25px;text-align:right}
-#speed{font-size:clamp(54px,8vw,90px);line-height:.8;font-weight:900;letter-spacing:-3px;text-shadow:0 4px 20px #0008}
-#unit{font:11px 'DM Mono',monospace;letter-spacing:4px;color:#ffffff9a;margin-top:8px}
-#nitroWrap{width:170px;height:5px;background:#ffffff35;margin:14px 0 0 auto;overflow:hidden}
-#nitro{height:100%;width:100%;background:linear-gradient(90deg,var(--cyan),#a1fff1);box-shadow:0 0 12px var(--cyan);transition:width .1s}
-#mini{position:absolute;left:25px;bottom:24px;width:160px;height:160px;border:1px solid #ffffff44;border-radius:50%;background:#0b1536b8;box-shadow:0 0 28px #0008;overflow:hidden}
-#map{width:100%;height:100%}
-#hint{position:absolute;left:50%;bottom:25px;transform:translateX(-50%);font:10px 'DM Mono',monospace;letter-spacing:2px;color:#ffffff9c;text-align:center;white-space:nowrap}
-#toast{position:absolute;top:75px;left:50%;transform:translateX(-50%);font:11px 'DM Mono',monospace;letter-spacing:2px;color:var(--gold);opacity:0;transition:opacity .3s}
-#start{position:fixed;inset:0;z-index:5;display:grid;place-items:center;background:linear-gradient(180deg,#12143155,#0a0c1bcc);backdrop-filter:blur(3px);transition:opacity .8s}
-.panel{text-align:center;padding:30px}
-.eyebrow{font:11px 'DM Mono',monospace;letter-spacing:7px;color:var(--cyan);text-shadow:0 0 14px var(--cyan)}
-h1{font-size:clamp(64px,12vw,150px);line-height:.78;margin:18px 0 24px;font-weight:900;letter-spacing:-4px;text-transform:uppercase;text-shadow:5px 8px 0 #f04e9b55,0 0 45px #ff4e9b55}
-h1 span{color:var(--cyan)}
-.sub{font:11px 'DM Mono',monospace;letter-spacing:2px;color:#ffffffa8;margin-bottom:32px}
-#play{pointer-events:auto;border:1px solid var(--cyan);color:#07141e;background:var(--cyan);padding:14px 48px;font:900 19px 'Barlow Condensed',sans-serif;letter-spacing:5px;cursor:pointer;box-shadow:0 0 25px #54f4e877;clip-path:polygon(8% 0,100% 0,92% 100%,0 100%)}
-#play:hover{background:#fff;box-shadow:0 0 35px #fff}
-.controls{margin-top:24px;font:9px 'DM Mono',monospace;line-height:2;color:#ffffff85;letter-spacing:1px}
-#touch{display:none;position:fixed;inset:auto 0 20px;z-index:4;justify-content:space-between;padding:0 18px;pointer-events:none}
-.pad{display:grid;grid-template-columns:repeat(3,48px);gap:5px;pointer-events:auto}
-.pad button,.actions button{background:#0d183a99;border:1px solid #ffffff65;color:#fff;border-radius:8px;width:48px;height:48px;font-size:18px;touch-action:none}
-.actions{display:flex;align-items:end;gap:7px;pointer-events:auto}.actions button{width:54px;height:54px;font-size:11px;font-weight:700}
-@media(pointer:coarse){#touch{display:flex}#hint{display:none}#mini{width:120px;height:120px;bottom:150px;left:14px}#speedbox{right:15px;bottom:145px}#stars{right:15px}.brand{left:15px;top:15px}}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>LEONIDA 86 // Open-World Map Explorer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Three.js Import Map (No build step, GitHub Pages ready) -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --neon-pink: #ff2e97;
+      --neon-cyan: #00f0ff;
+      --neon-sun: #ff9a3c;
+      --glass-bg: rgba(11, 9, 24, 0.68);
+      --glass-border: rgba(255, 255, 255, 0.16);
+    }
+
+    * {
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #0d081c;
+      font-family: 'Inter', sans-serif;
+      color: #fff;
+    }
+
+    #game-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* HUD Overlay */
+    #hud {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    /* Top Left: Mode & District Title */
+    .hud-top-left {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      pointer-events: auto;
+    }
+
+    .brand-card {
+      padding: 10px 16px;
+      border-radius: 14px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(10px);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .brand-sub {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.62rem;
+      letter-spacing: 0.28em;
+      color: var(--neon-cyan);
+    }
+
+    #district-name {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.18rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      background: linear-gradient(90deg, #fff5d6, #ff9a3c, #ff2e97);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .mode-switch {
+      display: flex;
+      gap: 6px;
+    }
+
+    .btn-pill {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      padding: 8px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--glass-border);
+      background: var(--glass-bg);
+      backdrop-filter: blur(10px);
+      color: rgba(255, 255, 255, 0.85);
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .btn-pill:hover {
+      border-color: var(--neon-cyan);
+      color: #fff;
+    }
+
+    .btn-pill.active {
+      border-color: var(--neon-cyan);
+      background: linear-gradient(135deg, rgba(255, 46, 151, 0.55), rgba(0, 240, 255, 0.35));
+      color: #fff;
+      box-shadow: 0 0 14px rgba(0, 240, 255, 0.35);
+    }
+
+    /* Top Right: Time of Day Slider & Teleport Bar */
+    .hud-top-right {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 10px;
+      pointer-events: auto;
+      max-width: 320px;
+    }
+
+    .time-card {
+      width: 248px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(10px);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .time-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.64rem;
+      letter-spacing: 0.14em;
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    #time-label {
+      color: var(--neon-sun);
+      font-weight: 700;
+    }
+
+    #time-slider {
+      width: 100%;
+      accent-color: #ff2e97;
+      cursor: pointer;
+    }
+
+    .tp-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 6px;
+    }
+
+    .tp-btn {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 9px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(12, 10, 26, 0.7);
+      backdrop-filter: blur(8px);
+      color: #e8e6f5;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .tp-btn:hover {
+      border-color: var(--neon-pink);
+      background: rgba(255, 46, 151, 0.28);
+      color: #fff;
+    }
+
+    /* Bottom Left: Interactive 2D Minimap */
+    .minimap-wrap {
+      position: absolute;
+      bottom: 16px;
+      left: 16px;
+      width: 214px;
+      height: 214px;
+      border-radius: 18px;
+      overflow: hidden;
+      background: rgba(8, 12, 26, 0.84);
+      border: 2px solid rgba(0, 240, 255, 0.45);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55), 0 0 18px rgba(0, 240, 255, 0.16);
+      pointer-events: auto;
+    }
+
+    #minimap-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .minimap-hint {
+      position: absolute;
+      bottom: 6px;
+      left: 0;
+      right: 0;
+      text-align: center;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.52rem;
+      letter-spacing: 0.18em;
+      color: rgba(255, 255, 255, 0.65);
+      pointer-events: none;
+    }
+
+    /* Bottom Right: Controls & Speedometer */
+    .hud-bottom-right {
+      position: absolute;
+      bottom: 16px;
+      right: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+    }
+
+    .speed-card {
+      display: none;
+      padding: 10px 16px;
+      border-radius: 14px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(10px);
+      align-items: baseline;
+      gap: 6px;
+    }
+
+    .speed-card.visible {
+      display: flex;
+    }
+
+    #speed-value {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.9rem;
+      font-weight: 900;
+      color: #fff;
+      line-height: 1;
+    }
+
+    .speed-unit {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.66rem;
+      color: var(--neon-pink);
+      letter-spacing: 0.12em;
+    }
+
+    .controls-card {
+      padding: 8px 12px;
+      border-radius: 12px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(10px);
+      font-size: 0.72rem;
+      color: rgba(255, 255, 255, 0.8);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 12px;
+      max-width: 340px;
+      justify-content: flex-end;
+    }
+
+    .kbd {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 5px;
+      border: 1px solid rgba(0, 240, 255, 0.5);
+      color: var(--neon-cyan);
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.62rem;
+      margin-right: 3px;
+    }
+
+    @media (max-width: 720px) {
+      .minimap-wrap { width: 146px; height: 146px; }
+      .controls-card { display: none; }
+      .time-card { width: 196px; }
+      .tp-btn { font-size: 0.62rem; padding: 5px 8px; }
+    }
+  </style>
 </head>
 <body>
-<canvas id="game"></canvas><div id="vignette"></div>
-<div id="hud">
- <div class="brand">V C <b> / COASTLINE</b></div>
- <div id="stars">☆ ☆ ☆ ☆ ☆ ☆</div>
- <div id="mini"><canvas id="map" width="320" height="320"></canvas></div>
- <div id="speedbox"><div id="speed">000</div><div id="unit">KM/H</div><div id="nitroWrap"><div id="nitro"></div></div></div>
- <div id="hint">WASD / ARROWS · SPACE DRIFT · SHIFT NITRO · C CAMERA · R RESET</div>
- <div id="toast"></div>
-</div>
-<div id="touch">
- <div class="pad"><span></span><button data-key="ArrowUp">▲</button><span></span><button data-key="ArrowLeft">◀</button><button data-key="ArrowDown">▼</button><button data-key="ArrowRight">▶</button></div>
- <div class="actions"><button data-key="Space">DRIFT</button><button data-key="Shift">N₂O</button></div>
-</div>
-<div id="start"><div class="panel"><div class="eyebrow">WELCOME TO LEONIDA</div><h1>VICE<br><span>COAST</span></h1><div class="sub">SUNSET STATE · OPEN WORLD DRIVE</div><button id="play">PLAY</button><div class="controls">WASD / ARROWS — DRIVE &nbsp; · &nbsp; SPACE — DRIFT<br>SHIFT — NITRO &nbsp; · &nbsp; C — CAMERA &nbsp; · &nbsp; R — RESET<br><br>PROCEDURAL CITY · NO DOWNLOADABLE ASSETS</div></div></div>
-<script type="importmap">
-{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
-</script>
-<script type="module">
-import * as THREE from 'three';
-import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
-import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
-import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
+  <canvas id="game-canvas"></canvas>
 
-const canvas=document.querySelector('#game'), scene=new THREE.Scene();
-scene.background=new THREE.Color(0xf19b91); scene.fog=new THREE.FogExp2(0xf0a09b,.00165);
-const camera=new THREE.PerspectiveCamera(68,innerWidth/innerHeight,.1,1400);
-const renderer=new THREE.WebGLRenderer({canvas,antialias:false,powerPreference:'high-performance'});
-renderer.setPixelRatio(Math.min(devicePixelRatio,1.6)); renderer.setSize(innerWidth,innerHeight);
-renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap;
-renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1.15;
-const composer=new EffectComposer(renderer); composer.addPass(new RenderPass(scene,camera));
-composer.addPass(new UnrealBloomPass(new THREE.Vector2(innerWidth,innerHeight),.52,.65,.82));
-scene.add(new THREE.HemisphereLight(0xb9d9ff,0x68465b,1.25));
-const sun=new THREE.DirectionalLight(0xffc28c,3.2); sun.position.set(-180,240,100); sun.castShadow=true; sun.shadow.mapSize.set(1024,1024); sun.shadow.camera.left=-220;sun.shadow.camera.right=220;sun.shadow.camera.top=220;sun.shadow.camera.bottom=-220;scene.add(sun);
-const mat=(color,rough=.7,metal=0)=>new THREE.MeshStandardMaterial({color,roughness:rough,metalness:metal});
-const asphalt=mat(0x252b39,.95), sidewalk=mat(0xb9a9a0), sandMat=mat(0xe9c69a), waterMat=new THREE.MeshPhysicalMaterial({color:0x087d91,roughness:.22,metalness:.25,clearcoat:1,transparent:true,opacity:.93});
-const ground=new THREE.Mesh(new THREE.PlaneGeometry(1200,1200),mat(0x66765e));ground.rotation.x=-Math.PI/2;ground.position.y=-.3;scene.add(ground);
-const ocean=new THREE.Mesh(new THREE.PlaneGeometry(1200,450,90,45),waterMat);ocean.rotation.x=-Math.PI/2;ocean.position.set(0,-.12,-410);scene.add(ocean);
-const sand=new THREE.Mesh(new THREE.PlaneGeometry(1200,150),sandMat);sand.rotation.x=-Math.PI/2;sand.position.set(0,-.2,-155);scene.add(sand);
-const roadMat=asphalt;
-function box(w,h,d,material,x,y,z,parent=scene){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m}
-function road(x,z,w,d){box(w,.18,d,roadMat,x,-.12,z); if(w>d){for(let i=-Math.floor(w/18);i<=Math.floor(w/18);i++)box(5,.015,.22,mat(0xe7d6a5),x+i*18,.0,z)}else{for(let i=-Math.floor(d/18);i<=Math.floor(d/18);i++)box(.22,.015,5,mat(0xe7d6a5),x,.0,z+i*18)}}
-road(0,0,1100,38);road(0,-82,1100,24);road(0,82,1100,24);road(-160,0,24,600);road(160,0,24,600);road(0,-220,24,300);
-for(const x of [-550,550])road(x,0,24,600);
-for(const z of [-19,19])box(1100,.3,2,sidewalk,0,.08,z);
-for(const z of [-94,-70,70,94])box(1100,.25,2,sidewalk,0,.04,z);
+  <div id="hud">
+    <!-- Top Left -->
+    <div class="hud-top-left">
+      <div class="brand-card">
+        <span class="brand-sub">STATE OF LEONIDA // 1400M &times; 1400M</span>
+        <span id="district-name">VICE BEACH</span>
+      </div>
+      <div class="mode-switch">
+        <button id="mode-drone" class="btn-pill active" type="button">DRONE CAM [F]</button>
+        <button id="mode-car" class="btn-pill" type="button">SPORTS CAR [V]</button>
+      </div>
+    </div>
 
-// Procedural window texture for building facades.
-function facadeTexture(base='#e7b9a2',lit='#ffd58a'){
- const c=document.createElement('canvas');c.width=128;c.height=256;const g=c.getContext('2d');g.fillStyle=base;g.fillRect(0,0,128,256);
- for(let y=12;y<250;y+=28)for(let x=10;x<122;x+=24){g.fillStyle=Math.random()>.82?lit:'#426078';g.fillRect(x,y,13,18);g.fillStyle='#ffffff35';g.fillRect(x+2,y+2,2,14)}
- g.fillStyle='#fff4d8';for(let y=0;y<256;y+=28)g.fillRect(0,y,128,3);return new THREE.CanvasTexture(c);
-}
-const facades=['#efb99e','#d7a4a4','#b9c3cf','#e9d2ac','#a8b7c8'].map(c=>new THREE.MeshStandardMaterial({map:facadeTexture(c),roughness:.82}));
-const bGeo=new THREE.BoxGeometry(1,1,1);
-const buildings=new THREE.InstancedMesh(bGeo,facades[0],0); // reserve; actual buildings grouped by material below
-const groups=facades.map(m=>{const a=[];return {m,a}});
-for(let x=-520;x<=520;x+=42){
- if(Math.abs(x)<85)continue;
- for(const side of [-1,1]){
-  const z=side*145, h=25+Math.random()*90,w=24+Math.random()*15,d=24+Math.random()*24;
-  const idx=Math.floor(Math.random()*groups.length);groups[idx].a.push({x,y:h/2,z,w,h,d});
- }
-}
-for(const z of [-260,-330,240,310])for(let x=-500;x<=500;x+=58){const h=45+Math.random()*100;const idx=Math.floor(Math.random()*groups.length);groups[idx].a.push({x,y:h/2,z,w:34,h,d:35})}
-for(const group of groups){const im=new THREE.InstancedMesh(bGeo,group.m,group.a.length);const dummy=new THREE.Object3D();group.a.forEach((b,i)=>{dummy.position.set(b.x,b.y,b.z);dummy.scale.set(b.w,b.h,b.d);dummy.updateMatrix();im.setMatrixAt(i,dummy.matrix)});im.castShadow=true;im.receiveShadow=true;scene.add(im)}
-// Art-deco hotel blocks and glowing signs.
-for(const x of [-300,-80,230,390]){const h=48;box(35,h,22,mat(0xf0c7a8),x,h/2,-115);box(37,2,24,mat(0xf5dfc2),x,h+1,-115);const sign= new THREE.Mesh(new THREE.BoxGeometry(20,3,.5),new THREE.MeshBasicMaterial({color:0xff4eaa}));sign.position.set(x,h*.7,-102.8);scene.add(sign)}
-// Palm trees via InstancedMesh trunks and fronds.
-const trunkGeo=new THREE.CylinderGeometry(.42,.7,12,7), leafGeo=new THREE.ConeGeometry(1.05,9,5);
-const palmPositions=[];for(let x=-530;x<=530;x+=24)for(const z of [-34,34,-108,-132])palmPositions.push([x,z]);
-const trunks=new THREE.InstancedMesh(trunkGeo,mat(0x866044),palmPositions.length), leaves=new THREE.InstancedMesh(leafGeo,mat(0x176c54),palmPositions.length*5);
-const dummy=new THREE.Object3D();palmPositions.forEach(([x,z],i)=>{dummy.position.set(x,6,z);dummy.rotation.z=(Math.random()-.5)*.12;dummy.updateMatrix();trunks.setMatrixAt(i,dummy.matrix);
- for(let j=0;j<5;j++){dummy.position.set(x+Math.cos(j*1.256)*3,12,z+Math.sin(j*1.256)*3);dummy.rotation.set(.2, j*1.256,Math.PI/2);dummy.scale.set(1,1,1);dummy.updateMatrix();leaves.setMatrixAt(i*5+j,dummy.matrix)}});scene.add(trunks,leaves);
-// Lamps, instanced poles and glowing heads.
-const lampPositions=[];for(let x=-500;x<=500;x+=45)lampPositions.push([x,-26],[x,26]);
-const poles=new THREE.InstancedMesh(new THREE.CylinderGeometry(.12,.18,8,6),mat(0x38445b,.35,.7),lampPositions.length);
-const heads=new THREE.InstancedMesh(new THREE.SphereGeometry(.38,8,6),new THREE.MeshBasicMaterial({color:0xffc68c}),lampPositions.length);
-lampPositions.forEach(([x,z],i)=>{dummy.position.set(x,4,z);dummy.updateMatrix();poles.setMatrixAt(i,dummy.matrix);dummy.position.set(x,8,z);dummy.updateMatrix();heads.setMatrixAt(i,dummy.matrix)});scene.add(poles,heads);
+    <!-- Top Right -->
+    <div class="hud-top-right">
+      <div class="time-card">
+        <div class="time-header">
+          <span>TIME OF DAY</span>
+          <span id="time-label">GOLDEN HOUR</span>
+        </div>
+        <input id="time-slider" type="range" min="0" max="1" step="0.005" value="0.73" />
+      </div>
+      <div class="tp-grid">
+        <button class="tp-btn" data-tp="beach" type="button">Vice Beach</button>
+        <button class="tp-btn" data-tp="downtown" type="button">Downtown</button>
+        <button class="tp-btn" data-tp="starfish" type="button">Starfish Island</button>
+        <button class="tp-btn" data-tp="port" type="button">Marina &amp; Port</button>
+        <button class="tp-btn" data-tp="park" type="button">Little Cuba Park</button>
+        <button class="tp-btn" data-tp="highway" type="button">Highway Loop</button>
+      </div>
+    </div>
 
-// Car: modeled from simple custom geometry, physical paint, glass, lamps and underglow.
-const car=new THREE.Group();scene.add(car);
-const paint=new THREE.MeshPhysicalMaterial({color:0x12aeb4,metalness:.72,roughness:.22,clearcoat:1,clearcoatRoughness:.08});
-const glass=new THREE.MeshPhysicalMaterial({color:0x101d32,metalness:.3,roughness:.12,transparent:true,opacity:.86});
-const dark=mat(0x10131c,.35,.55), rubber=mat(0x101116,.92), chrome=mat(0xa6c7d2,.2,.9);
-box(2.15,.62,4.35,paint,0,.85,0,car);box(1.78,.65,2.1,glass,0,1.42,-.15,car);
-box(1.9,.12,1.15,paint,0,1.05,-1.25,car);box(1.9,.12,.8,paint,0,1.05,1.45,car);
-for(const x of [-.78,.78]){box(.13,.1,.75,chrome,x,1.02,-2.05,car);const head=new THREE.Mesh(new THREE.BoxGeometry(.48,.16,.12),new THREE.MeshBasicMaterial({color:0xc9f9ff}));head.position.set(x,1.02,-2.18);car.add(head);const tail=new THREE.Mesh(new THREE.BoxGeometry(.52,.15,.1),new THREE.MeshBasicMaterial({color:0xff174e}));tail.position.set(x,1.03,2.2);car.add(tail)}
-const under=new THREE.Mesh(new THREE.PlaneGeometry(2.8,4.4),new THREE.MeshBasicMaterial({color:0x13dce8,transparent:true,opacity:.28,side:THREE.DoubleSide}));under.rotation.x=-Math.PI/2;under.position.y=.35;car.add(under);
-const wheels=[];for(const x of [-1.12,1.12])for(const z of [-1.42,1.42]){const w=new THREE.Group();w.position.set(x,.48,z);car.add(w);const tire=new THREE.Mesh(new THREE.CylinderGeometry(.43,.43,.28,16),rubber);tire.rotation.z=Math.PI/2;w.add(tire);const rim=new THREE.Mesh(new THREE.CylinderGeometry(.23,.23,.3,12),chrome);rim.rotation.z=Math.PI/2;w.add(rim);const cal=box(.12,.34,.15,mat(0xe34c62),x<0?-.03:.03,0,0,w);wheels.push(w)}
-car.position.set(0,0,0);
+    <!-- Bottom Left: Minimap -->
+    <div class="minimap-wrap">
+      <canvas id="minimap-canvas" width="256" height="256"></canvas>
+      <div class="minimap-hint">LEONIDA BAY &bull; LIVE MAP</div>
+    </div>
 
-// Traffic cars and police.
-function makeTraffic(color=0xe34b59){const g=new THREE.Group();const body=new THREE.Mesh(new THREE.BoxGeometry(1.8,.65,3.7),mat(color,.3,.45));body.position.y=.7;g.add(body);const top=new THREE.Mesh(new THREE.BoxGeometry(1.45,.55,1.65),glass);top.position.set(0,1.25,-.1);g.add(top);for(const x of [-.92,.92])for(const z of [-1.2,1.2]){const wh=new THREE.Mesh(new THREE.CylinderGeometry(.34,.34,.22,10),rubber);wh.rotation.z=Math.PI/2;wh.position.set(x,.4,z);g.add(wh)}return g}
-const traffic=[];for(let i=0;i<16;i++){const g=makeTraffic([0xf1c85a,0xe05b69,0x64a6bb,0xdedbd2][i%4]);g.position.set(-470+Math.random()*940,0,i%2? -12:12);g.rotation.y=i%2?0:Math.PI;scene.add(g);traffic.push({g,speed:13+Math.random()*10,dir:i%2?1:-1})}
-const police=[];
-function spawnPolice(){if(police.length>=6)return;const g=makeTraffic(0x172b52);const red=new THREE.Mesh(new THREE.BoxGeometry(.55,.14,.18),new THREE.MeshBasicMaterial({color:0xff183c}));red.position.set(-.35,1.48,-.1);g.add(red);const blue=red.clone();blue.material=new THREE.MeshBasicMaterial({color:0x16bfff});blue.position.x=.35;g.add(blue);scene.add(g);police.push({g,phase:Math.random()*6})}
+    <!-- Bottom Right -->
+    <div class="hud-bottom-right">
+      <div class="speed-card" id="speed-card">
+        <span id="speed-value">0</span>
+        <span class="speed-unit">KM/H</span>
+      </div>
+      <div class="controls-card" id="controls-hint">
+        <span><span class="kbd">WASD</span>Move</span>
+        <span><span class="kbd">Q/E</span>Up/Down</span>
+        <span><span class="kbd">SHIFT</span>Boost</span>
+        <span><span class="kbd">DRAG</span>Look</span>
+        <span><span class="kbd">SCROLL</span>Zoom</span>
+      </div>
+    </div>
+  </div>
 
-// Texture decals and skid marks.
-const skidMat=new THREE.MeshBasicMaterial({color:0x11131b,transparent:true,opacity:.38,depthWrite:false});
-const skids=[];function addSkid(){const m=new THREE.Mesh(new THREE.PlaneGeometry(.16,1.8),skidMat);m.rotation.x=-Math.PI/2;m.rotation.z=car.rotation.y;m.position.set(car.position.x+Math.sin(car.rotation.y)*.8,.012,car.position.z+Math.cos(car.rotation.y)*.8);scene.add(m);skids.push(m);if(skids.length>180){scene.remove(skids.shift())}}
-const particles=[];function smoke(){const m=new THREE.Mesh(new THREE.SphereGeometry(.18+Math.random()*.22,6,6),new THREE.MeshBasicMaterial({color:0xcbd6df,transparent:true,opacity:.35}));m.position.set(car.position.x+(Math.random()-.5)*2,.5,car.position.z+2);scene.add(m);particles.push({m,life:1})}
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+    import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+    import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 
-// Ambient Web Audio synth engine, initialized on first play.
-let audioCtx=null,engineOsc=null,engineGain=null,sirenOsc=null;
-function audioStart(){if(audioCtx)return;audioCtx=new (window.AudioContext||window.webkitAudioContext)();engineOsc=audioCtx.createOscillator();engineGain=audioCtx.createGain();engineOsc.type='sawtooth';engineOsc.frequency.value=55;engineGain.gain.value=.018;const filter=audioCtx.createBiquadFilter();filter.type='lowpass';filter.frequency.value=260;engineOsc.connect(filter).connect(engineGain).connect(audioCtx.destination);engineOsc.start();
- const bass=audioCtx.createOscillator(),bg=audioCtx.createGain();bass.type='triangle';bass.frequency.value=55;bg.gain.value=.012;bass.connect(bg).connect(audioCtx.destination);bass.start();
- sirenOsc=audioCtx.createOscillator();const sg=audioCtx.createGain();sg.gain.value=0;sirenOsc.frequency.value=680;sirenOsc.type='square';sirenOsc.connect(sg).connect(audioCtx.destination);sirenOsc.start();window._sirenGain=sg;}
-function chirp(freq,dur,vol){if(!audioCtx)return;const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.frequency.value=freq;g.gain.setValueAtTime(vol,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+dur);o.connect(g).connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+dur)}
-// Input and state.
-const keys={};addEventListener('keydown',e=>{keys[e.code]=true;if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space'].includes(e.code))e.preventDefault();if(e.code==='KeyC')camMode=(camMode+1)%3;if(e.code==='KeyR')resetCar()});
-addEventListener('keyup',e=>keys[e.code]=false);
-document.querySelectorAll('[data-key]').forEach(b=>{const k=b.dataset.key;b.addEventListener('pointerdown',e=>{e.preventDefault();keys[k]=true});['pointerup','pointercancel','pointerleave'].forEach(ev=>b.addEventListener(ev,()=>keys[k]=false))});
-let started=false,camMode=0,speed=0,heading=0,nitro=100,wanted=0,heat=0,clock=0,collisions=0;
-function resetCar(){car.position.set(0,0,0);speed=0;heading=0;car.rotation.y=0;wanted=0;heat=0;toast('VEHICLE RESET')}
-function toast(s){const t=document.querySelector('#toast');t.textContent=s;t.style.opacity=1;clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.style.opacity=0,1600)}
-document.querySelector('#play').addEventListener('click',()=>{started=true;document.querySelector('#start').style.opacity=0;setTimeout(()=>document.querySelector('#start').style.display='none',850);audioStart();chirp(520,.18,.07)});
-const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
-const map=document.querySelector('#map'),ctx=map.getContext('2d');
-function drawMap(){ctx.clearRect(0,0,320,320);ctx.fillStyle='#101a39';ctx.fillRect(0,0,320,320);ctx.strokeStyle='#65718b';ctx.lineWidth=5;for(const x of [30,80,240,290]){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,320);ctx.stroke()}for(const y of [55,105,215,265]){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(320,y);ctx.stroke()}ctx.fillStyle='#17899a';ctx.fillRect(0,0,320,35);const px=160-car.position.x*.18,pz=160-car.position.z*.18;ctx.save();ctx.translate(clamp(px,8,312),clamp(pz,8,312));ctx.rotate(-heading);ctx.fillStyle='#55fff0';ctx.beginPath();ctx.moveTo(0,-10);ctx.lineTo(7,8);ctx.lineTo(0,5);ctx.lineTo(-7,8);ctx.fill();ctx.restore();for(const p of police){ctx.fillStyle='#ff4e72';ctx.beginPath();ctx.arc(clamp(160+(p.g.position.x-car.position.x)*.18,5,315),clamp(160+(p.g.position.z-car.position.z)*.18,5,315),4,0,Math.PI*2);ctx.fill()}}
-const clockLabel=()=>{const t=(Math.sin(clock*.035)+1)/2;return t};
-function update(dt){
- clock+=dt;const throttle=(keys.KeyW||keys.ArrowUp)?1:0,brake=(keys.KeyS||keys.ArrowDown)?1:0,steer=((keys.KeyA||keys.ArrowLeft)?1:0)-((keys.KeyD||keys.ArrowRight)?1:0);
- const drifting=!!keys.Space,boost=!!keys.Shift&&nitro>0&&throttle;
- const max=boost?82:drifting?49:58;
- speed+=throttle*(boost?43:27)*dt;speed-=brake*42*dt;speed*=Math.pow(.985,dt*60);speed=clamp(speed,-18,max);
- if(boost){nitro=Math.max(0,nitro-32*dt);if(Math.random()<.25)chirp(130,.04,.008)}else nitro=Math.min(100,nitro+10*dt);
- const grip=drifting?.48:1;heading+=steer*dt*(.9+Math.abs(speed)*.025)*Math.sign(speed||1)*grip;
- car.rotation.y=heading;car.position.x+=Math.sin(heading)*speed*dt;car.position.z+=Math.cos(heading)*speed*dt;
- // Keep the playable district bounded; ocean-side is behind the beach.
- car.position.x=clamp(car.position.x,-570,570);car.position.z=clamp(car.position.z,-370,430);
- wheels.forEach(w=>w.rotation.x-=speed*dt*1.8);
- if(drifting&&Math.abs(speed)>12){if(Math.random()<.55)addSkid();if(Math.random()<.6)smoke()}
- // Simple collision response against traffic.
- for(const t of traffic){const dx=car.position.x-t.g.position.x,dz=car.position.z-t.g.position.z;if(dx*dx+dz*dz<12){speed*=-.38;heat+=1.3;collisions++;car.position.x+=dx*.2;car.position.z+=dz*.2;if(Math.random()<.25)chirp(95,.25,.08)}}
- // Traffic flows along the boulevard.
- for(const t of traffic){t.g.position.x+=t.speed*t.dir*dt;if(t.g.position.x>560)t.g.position.x=-560;if(t.g.position.x< -560)t.g.position.x=560}
- const kmh=Math.round(Math.abs(speed)*3.6);if(kmh>155)heat+=dt*.32;else heat=Math.max(0,heat-dt*.07);
- const newWanted=clamp(Math.floor((heat+collisions*.12)/2.3),0,6);if(newWanted>wanted){wanted=newWanted;toast('WANTED LEVEL INCREASED');if(wanted>=1)spawnPolice()}
- while(police.length<wanted&&police.length<6)spawnPolice();
- police.forEach((p,i)=>{const dx=car.position.x-p.g.position.x,dz=car.position.z-p.g.position.z,dist=Math.hypot(dx,dz);const target=Math.atan2(dx,dz);p.g.rotation.y=target;p.g.position.x+=Math.sin(target)*(22+wanted*4)*dt;p.g.position.z+=Math.cos(target)*(22+wanted*4)*dt;p.phase+=dt*9;if(dist<5){speed*=.94;heat+=dt*.4}p.g.children[2].material.color.setHex(Math.sin(p.phase)>0?0xff153d:0x193bff)});
- if(window._sirenGain&&wanted>0){window._sirenGain.gain.setTargetAtTime(.012, audioCtx.currentTime,.12);sirenOsc.frequency.setTargetAtTime(600+Math.sin(clock*5)*250,audioCtx.currentTime,.1)}else if(window._sirenGain)window._sirenGain.gain.setTargetAtTime(0,audioCtx.currentTime,.2);
- particles.forEach((p,i)=>{p.life-=dt;p.m.position.y+=dt*1.1;p.m.scale.multiplyScalar(1+dt);p.m.material.opacity=Math.max(0,p.life*.35);if(p.life<=0){scene.remove(p.m);particles.splice(i,1)}});
- if(engineOsc){engineOsc.frequency.setTargetAtTime(48+Math.abs(speed)*2.1,audioCtx.currentTime,.06);engineGain.gain.setTargetAtTime(.012+Math.abs(speed)*.00035,audioCtx.currentTime,.1)}
- const day=clockLabel();sun.position.set(-180+day*90,160+day*80,100);sun.intensity=.8+day*2.7;scene.background.setHSL(.66-day*.5,.48,.22+day*.28);scene.fog.color.setHSL(.68-day*.48,.48,.23+day*.28);renderer.toneMappingExposure=.92+day*.45;
- const desired=new THREE.Vector3(car.position.x-Math.sin(heading)* (camMode===0?12:camMode===1?2:0),camMode===2?2.3:camMode===1?2.2:6.5,car.position.z-Math.cos(heading)*(camMode===0?12:camMode===1?3:0));
- camera.position.lerp(desired,1-Math.pow(.001,dt));const look=new THREE.Vector3(car.position.x,1.1,car.position.z);camera.lookAt(look);camera.fov+=(68+(boost?9:0)-camera.fov)*Math.min(1,dt*4);camera.updateProjectionMatrix();
- document.querySelector('#speed').textContent=String(kmh).padStart(3,'0');document.querySelector('#nitro').style.width=nitro+'%';
- document.querySelector('#stars').innerHTML=Array.from({length:6},(_,i)=>`<span class="${i<wanted?'on':''}">${i<wanted?'★':'☆'}</span>`).join(' ');
- drawMap();
-}
-let last=performance.now();function loop(now){requestAnimationFrame(loop);const dt=Math.min(.04,(now-last)/1000);last=now;if(started)update(dt);else{clock+=dt;car.position.z=Math.sin(clock*.12)*1.5;camera.position.lerp(new THREE.Vector3(0,6,15),.015);camera.lookAt(0,1,0);sun.position.x=Math.sin(clock*.1)*180;renderer.toneMappingExposure=1.15+Math.sin(clock*.15)*.08;ocean.geometry.attributes.position.needsUpdate=true;}composer.render()}
-requestAnimationFrame(loop);
-addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);composer.setSize(innerWidth,innerHeight)});
-</script>
-</body></html>
+    // =========================================================================
+    // WORLD CONSTANTS & DISTRICTS (~1400m x 1400m)
+    // =========================================================================
+    // Mainland (West): x from -650 to -120
+    // Intercoastal Waterway (Bay): x from -120 to +220
+    //   -> Starfish Island: centered at (50, 0), radius ~82m
+    // Vice Beach Barrier Island (East): x from +220 to +510
+    //   -> Vice Beach Sand: x from +400 to +510
+    //   -> Atlantic Ocean: x > +510
+    // Leonida Marina & Port (South): centered at (-260, +380)
+
+    const TELEPORTS = {
+      beach:    { pos: [365, 38, 120],  target: [320, 12, -20],  car: [350, 0.3, 60, 0] },
+      downtown: { pos: [-200, 95, -60], target: [-320, 34, -40], car: [-290, 0.3, 20, 0] },
+      starfish: { pos: [145, 42, 105],  target: [50, 8, 0],      car: [50, 0.3, 32, Math.PI / 2] },
+      port:     { pos: [-110, 62, 460], target: [-290, 14, 370], car: [-240, 0.3, 340, Math.PI / 2] },
+      park:     { pos: [-260, 52, -250],target: [-390, 6, -340], car: [-340, 0.3, -290, 0] },
+      highway:  { pos: [160, 85, -360], target: [40, 16, -260],  car: [50, 14.3, -280, Math.PI / 2] }
+    };
+
+    const state = {
+      mode: 'drone', // 'drone' | 'car'
+      timeOfDay: 0.73,
+      elapsed: 0
+    };
+
+    const keys = {};
+    window.addEventListener('keydown', (e) => {
+      keys[e.code] = true;
+      if (e.code === 'KeyF') setMode('drone');
+      if (e.code === 'KeyV') setMode('car');
+    });
+    window.addEventListener('keyup', (e) => {
+      keys[e.code] = false;
+    });
+
+    // =========================================================================
+    // PROCEDURAL CANVAS TEXTURES (ZERO EXTERNAL ASSETS)
+    // =========================================================================
+    function makeCanvasTex(w, h, drawFn, repeatX = 1, repeatY = 1) {
+      const c = document.createElement('canvas');
+      c.width = w;
+      c.height = h;
+      drawFn(c.getContext('2d'), w, h);
+      const tex = new THREE.CanvasTexture(c);
+      tex.wrapS = THREE.RepeatWrapping;
+      tex.wrapT = THREE.RepeatWrapping;
+      tex.repeat.set(repeatX, repeatY);
+      tex.anisotropy = 8;
+      return tex;
+    }
+
+    const texAsphaltV = makeCanvasTex(512, 512, (ctx, w, h) => {
+      ctx.fillStyle = '#23222b';
+      ctx.fillRect(0, 0, w, h);
+      for (let i = 0; i < 6000; i++) {
+        const v = 26 + Math.floor(Math.random() * 26);
+        ctx.fillStyle = `rgb(${v},${v},${v + 5})`;
+        ctx.fillRect(Math.random() * w, Math.random() * h, 2, 2);
+      }
+      ctx.fillStyle = 'rgba(245,245,250,0.8)';
+      ctx.fillRect(18, 0, 8, h);
+      ctx.fillRect(w - 26, 0, 8, h);
+      ctx.fillStyle = '#f2b632';
+      ctx.fillRect(w / 2 - 10, 0, 6, h);
+      ctx.fillRect(w / 2 + 4, 0, 6, h);
+      ctx.fillStyle = 'rgba(255,255,255,0.65)';
+      for (let y = 0; y < h; y += 96) {
+        ctx.fillRect(w * 0.27, y + 10, 6, 48);
+        ctx.fillRect(w * 0.73, y + 10, 6, 48);
+      }
+    }, 1, 20);
+
+    const texSand = makeCanvasTex(256, 256, (ctx, w, h) => {
+      ctx.fillStyle = '#ecc89c';
+      ctx.fillRect(0, 0, w, h);
+      for (let i = 0; i < 4500; i++) {
+        ctx.fillStyle = Math.random() > 0.5 ? 'rgba(255,244,218,0.45)' : 'rgba(196,154,104,0.35)';
+        ctx.fillRect(Math.random() * w, Math.random() * h, 2, 2);
+      }
+    }, 10, 32);
+
+    const texGrass = makeCanvasTex(256, 256, (ctx, w, h) => {
+      ctx.fillStyle = '#2f6e3e';
+      ctx.fillRect(0, 0, w, h);
+      for (let i = 0; i < 4000; i++) {
+        ctx.fillStyle = Math.random() > 0.5 ? 'rgba(72,150,82,0.4)' : 'rgba(28,74,40,0.4)';
+        ctx.fillRect(Math.random() * w, Math.random() * h, 2, 3);
+      }
+    }, 12, 12);
+
+    const texConcrete = makeCanvasTex(256, 256, (ctx, w, h) => {
+      ctx.fillStyle = '#686875';
+      ctx.fillRect(0, 0, w, h);
+      ctx.strokeStyle = 'rgba(40,40,50,0.35)';
+      ctx.lineWidth = 3;
+      for (let i = 0; i <= w; i += 64) {
+        ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i, h); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(0, i); ctx.lineTo(w, i); ctx.stroke();
+      }
+    }, 8, 8);
+
+    const texWater = makeCanvasTex(256, 256, (ctx, w, h) => {
+      ctx.fillStyle = '#0c6d8a';
+      ctx.fillRect(0, 0, w, h);
+      for (let y = 0; y < h; y += 8) {
+        ctx.strokeStyle = `rgba(120,240,255,${0.12 + Math.random() * 0.14})`;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        for (let x = 0; x <= w; x += 16) {
+          const wy = y + Math.sin((x / w) * Math.PI * 4 + y * 0.25) * 3.5;
+          if (x === 0) ctx.moveTo(x, wy);
+          else ctx.lineTo(x, wy);
+        }
+        ctx.stroke();
+      }
+    }, 28, 28);
+
+    function createFacadeTex(baseColor, litColor = '#ffd99a', rows = 14, cols = 7) {
+      return makeCanvasTex(256, 512, (ctx, w, h) => {
+        ctx.fillStyle = baseColor;
+        ctx.fillRect(0, 0, w, h);
+        ctx.fillStyle = 'rgba(255,255,255,0.12)';
+        for (let r = 0; r < rows; r++) {
+          ctx.fillRect(0, (r / rows) * h, w, 3);
+        }
+        const cw = w / cols;
+        const ch = h / rows;
+        for (let r = 0; r < rows; r++) {
+          for (let c = 0; c < cols; c++) {
+            const lit = Math.random() > 0.44;
+            ctx.fillStyle = lit ? (Math.random() > 0.25 ? litColor : '#8ef7ff') : '#181c30';
+            ctx.fillRect(c * cw + 5, r * ch + 5, cw - 10, ch - 10);
+          }
+        }
+      });
+    }
+
+    function createNeonSignTex(text, colorHex) {
+      return makeCanvasTex(512, 128, (ctx, w, h) => {
+        ctx.fillStyle = '#120822';
+        ctx.fillRect(0, 0, w, h);
+        ctx.strokeStyle = colorHex;
+        ctx.lineWidth = 8;
+        ctx.strokeRect(8, 8, w - 16, h - 16);
+        ctx.font = 'bold 64px Orbitron, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.shadowColor = colorHex;
+        ctx.shadowBlur = 22;
+        ctx.fillStyle = '#fff';
+        ctx.fillText(text, w / 2, h / 2 + 2);
+      });
+    }
+
+    // =========================================================================
+    // SCENE, RENDERER, CAMERA & POST-PROCESSING
+    // =========================================================================
+    const canvas = document.getElementById('game-canvas');
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.08;
+
+    const scene = new THREE.Scene();
+    scene.fog = new THREE.FogExp2(0x3a244f, 0.00088);
+
+    const camera = new THREE.PerspectiveCamera(58, window.innerWidth / window.innerHeight, 0.5, 2200);
+    camera.position.set(365, 42, 125);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.06;
+    controls.maxPolarAngle = Math.PI * 0.495;
+    controls.maxDistance = 520;
+    controls.target.set(320, 12, -20);
+
+    const composer = new EffectComposer(renderer);
+    composer.addPass(new RenderPass(scene, camera));
+    const bloomPass = new UnrealBloomPass(
+      new THREE.Vector2(window.innerWidth, window.innerHeight),
+      0.38,
+      0.5,
+      0.72
+    );
+    composer.addPass(bloomPass);
+
+    // =========================================================================
+    // SKY DOME & DYNAMIC GOLDEN HOUR LIGHTING
+    // =========================================================================
+    const skyGeo = new THREE.SphereGeometry(1550, 32, 20);
+    const skyMat = new THREE.ShaderMaterial({
+      side: THREE.BackSide,
+      depthWrite: false,
+      uniforms: {
+        topColor: { value: new THREE.Color(0x281c59) },
+        midColor: { value: new THREE.Color(0xb84a8e) },
+        horizonColor: { value: new THREE.Color(0xff9a52) },
+        sunDir: { value: new THREE.Vector3(0.55, 0.16, -0.82).normalize() }
+      },
+      vertexShader: `
+        varying vec3 vWorldPos;
+        void main() {
+          vec4 wp = modelMatrix * vec4(position, 1.0);
+          vWorldPos = wp.xyz;
+          gl_Position = projectionMatrix * viewMatrix * wp;
+        }
+      `,
+      fragmentShader: `
+        uniform vec3 topColor;
+        uniform vec3 midColor;
+        uniform vec3 horizonColor;
+        uniform vec3 sunDir;
+        varying vec3 vWorldPos;
+        void main() {
+          vec3 d = normalize(vWorldPos);
+          float h = clamp(d.y, 0.0, 1.0);
+          vec3 col = mix(horizonColor, midColor, smoothstep(0.0, 0.34, h));
+          col = mix(col, topColor, smoothstep(0.28, 0.92, h));
+          float sunDot = max(dot(d, normalize(sunDir)), 0.0);
+          col += vec3(1.0, 0.72, 0.38) * pow(sunDot, 24.0) * 0.72;
+          col += vec3(1.0, 0.95, 0.82) * smoothstep(0.9965, 0.9992, sunDot);
+          gl_FragColor = vec4(col, 1.0);
+        }
+      `
+    });
+    scene.add(new THREE.Mesh(skyGeo, skyMat));
+
+    const hemiLight = new THREE.HemisphereLight(0xffb7d5, 0x2b234a, 0.95);
+    scene.add(hemiLight);
+
+    const sunLight = new THREE.DirectionalLight(0xffa466, 2.25);
+    sunLight.position.set(420, 180, -450);
+    sunLight.castShadow = true;
+    sunLight.shadow.mapSize.set(2048, 2048);
+    sunLight.shadow.camera.near = 50;
+    sunLight.shadow.camera.far = 1400;
+    const sh = 460;
+    sunLight.shadow.camera.left = -sh;
+    sunLight.shadow.camera.right = sh;
+    sunLight.shadow.camera.top = sh;
+    sunLight.shadow.camera.bottom = -sh;
+    scene.add(sunLight);
+
+    const timeLabelEl = document.getElementById('time-label');
+    function updateTimeOfDay(t) {
+      state.timeOfDay = t;
+      const sunAngle = (t - 0.15) * Math.PI * 2;
+      const elev = Math.sin(sunAngle);
+      const az = Math.cos(sunAngle);
+
+      sunLight.position.set(az * 500, Math.max(40, elev * 420 + 80), -460);
+      skyMat.uniforms.sunDir.value.copy(sunLight.position).normalize();
+
+      const dayF = THREE.MathUtils.clamp((elev + 0.16) / 0.85, 0, 1);
+      const setF = Math.exp(-Math.pow((elev - 0.04) / 0.3, 2));
+
+      skyMat.uniforms.topColor.value.set(0x0b0a24).lerp(new THREE.Color(0x1f8ac0), dayF).lerp(new THREE.Color(0x2d1b5a), setF * 0.85);
+      skyMat.uniforms.midColor.value.set(0x18133a).lerp(new THREE.Color(0x5ec2e6), dayF).lerp(new THREE.Color(0xc2488e), setF * 0.88);
+      skyMat.uniforms.horizonColor.value.set(0x1e1840).lerp(new THREE.Color(0x8be0f8), dayF).lerp(new THREE.Color(0xff9452), setF * 0.92);
+
+      scene.fog.color.copy(skyMat.uniforms.horizonColor.value).multiplyScalar(0.58);
+      sunLight.intensity = 0.35 + dayF * 2.15 + setF * 0.65;
+      sunLight.color.set(0xffffff).lerp(new THREE.Color(0xff9955), setF * 0.95);
+      hemiLight.intensity = 0.4 + dayF * 0.72 + setF * 0.22;
+      bloomPass.strength = 0.24 + (1 - dayF) * 0.36;
+
+      if (t > 0.65 && t < 0.82) timeLabelEl.textContent = 'GOLDEN HOUR';
+      else if (t >= 0.82 || t < 0.16) timeLabelEl.textContent = 'NEON NIGHT';
+      else if (t >= 0.16 && t < 0.32) timeLabelEl.textContent = 'SUNRISE';
+      else timeLabelEl.textContent = 'BRIGHT DAY';
+    }
+
+    // =========================================================================
+    // WATER, LANDMASSES & ISLAND GEOGRAPHY
+    // =========================================================================
+    // Vast Ocean & Intercoastal Bay
+    const waterMat = new THREE.MeshPhysicalMaterial({
+      color: 0x0b7b9a,
+      map: texWater,
+      roughness: 0.16,
+      metalness: 0.14,
+      clearcoat: 0.9,
+      clearcoatRoughness: 0.15
+    });
+    const ocean = new THREE.Mesh(new THREE.PlaneGeometry(2400, 2400), waterMat);
+    ocean.rotation.x = -Math.PI / 2;
+    ocean.position.y = -1.6;
+    scene.add(ocean);
+
+    const concreteMat = new THREE.MeshStandardMaterial({ map: texConcrete, roughness: 0.88 });
+    const sandMat = new THREE.MeshStandardMaterial({ map: texSand, roughness: 0.95 });
+    const grassMat = new THREE.MeshStandardMaterial({ map: texGrass, roughness: 0.92 });
+    const roadMat = new THREE.MeshStandardMaterial({ map: texAsphaltV, roughness: 0.8 });
+
+    // 1. Mainland (Downtown + Little Cuba + Port South)
+    const mainland = new THREE.Mesh(new THREE.BoxGeometry(530, 3.2, 1080), new THREE.MeshStandardMaterial({ color: 0x262235, roughness: 0.94 }));
+    mainland.position.set(-385, -1.6, -20);
+    mainland.receiveShadow = true;
+    scene.add(mainland);
+
+    // 2. Vice Beach Barrier Island (East)
+    const beachIsland = new THREE.Mesh(new THREE.BoxGeometry(190, 3.0, 960), new THREE.MeshStandardMaterial({ color: 0x2c293c, roughness: 0.92 }));
+    beachIsland.position.set(315, -1.5, 0);
+    beachIsland.receiveShadow = true;
+    scene.add(beachIsland);
+
+    // Golden Beach Sand Strip
+    const sandStrip = new THREE.Mesh(new THREE.BoxGeometry(116, 3.05, 960), sandMat);
+    sandStrip.position.set(458, -1.48, 0);
+    sandStrip.receiveShadow = true;
+    scene.add(sandStrip);
+
+    // 3. Starfish Island (Center of Intercoastal Waterway)
+    const starfishBase = new THREE.Mesh(new THREE.CylinderGeometry(86, 94, 3.2, 32), grassMat);
+    starfishBase.position.set(50, -1.6, 0);
+    starfishBase.receiveShadow = true;
+    scene.add(starfishBase);
+
+    // White seawall ring around Starfish Island
+    const seawall = new THREE.Mesh(new THREE.TorusGeometry(87, 1.4, 8, 40), concreteMat);
+    seawall.rotation.x = Math.PI / 2;
+    seawall.position.set(50, 0.1, 0);
+    scene.add(seawall);
+
+    // =========================================================================
+    // 1. VICE BEACH: OCEAN DRIVE, ART DECO HOTELS, PIER, LIFEGUARD TOWERS
+    // =========================================================================
+    // Ocean Drive Boulevard
+    const oceanDrive = new THREE.Mesh(new THREE.PlaneGeometry(24, 920), roadMat);
+    oceanDrive.rotation.x = -Math.PI / 2;
+    oceanDrive.position.set(355, 0.06, 0);
+    oceanDrive.receiveShadow = true;
+    scene.add(oceanDrive);
+
+    // Wooden Beachfront Boardwalk
+    const boardwalkMat = new THREE.MeshStandardMaterial({ color: 0x8f623c, roughness: 0.86 });
+    const boardwalk = new THREE.Mesh(new THREE.BoxGeometry(14, 0.5, 900), boardwalkMat);
+    boardwalk.position.set(398, 0.18, 0);
+    boardwalk.receiveShadow = true;
+    scene.add(boardwalk);
+
+    // Wooden Pier extending into the ocean with warm string lights
+    const pier = new THREE.Mesh(new THREE.BoxGeometry(128, 0.8, 18), boardwalkMat);
+    pier.position.set(564, 2.2, 40);
+    pier.castShadow = true;
+    scene.add(pier);
+    for (let px = 508; px <= 622; px += 19) {
+      [-7, 7].forEach((pz) => {
+        const post = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.55, 7, 8), new THREE.MeshStandardMaterial({ color: 0x5c3d24 }));
+        post.position.set(px, 0.5, 40 + pz);
+        scene.add(post);
+        const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.45, 8, 8), new THREE.MeshBasicMaterial({ color: 0xffd27a }));
+        bulb.position.set(px, 4.4, 40 + pz);
+        scene.add(bulb);
+      });
+    }
+
+    // Art Deco Hotels along Ocean Drive
+    const hotelColors = ['#f6b3c6', '#a8f0e4', '#ffd9a8', '#d7c2ff', '#ffe2ec'];
+    const hotelNames = ['VICE PALACE', 'OCEAN VIEW', 'COLONY', 'BEACON', 'STARLIGHT', 'SUNSET', 'CORAL', 'LEONIDA'];
+    const neonHex = ['#ff2e97', '#00f0ff', '#ff9a3c', '#c77dff'];
+    const hotelTexs = hotelColors.map((c) => createFacadeTex(c, '#ffe3a8', 7, 5));
+
+    for (let z = -390; z <= 390; z += 54) {
+      const h = 20 + Math.random() * 18;
+      const w = 36;
+      const d = 38;
+      const tex = hotelTexs[Math.abs(Math.floor(z / 54)) % hotelTexs.length];
+      const mat = new THREE.MeshStandardMaterial({
+        map: tex,
+        emissive: new THREE.Color(0x281834),
+        emissiveMap: tex,
+        emissiveIntensity: 0.48,
+        roughness: 0.5
+      });
+      const hotel = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+      hotel.position.set(308, h / 2, z);
+      hotel.castShadow = true;
+      hotel.receiveShadow = true;
+      scene.add(hotel);
+
+      // Glowing roof trim
+      const col = neonHex[Math.abs(Math.floor(z / 54)) % neonHex.length];
+      const trim = new THREE.Mesh(
+        new THREE.BoxGeometry(w + 0.6, 0.7, d + 0.6),
+        new THREE.MeshBasicMaterial({ color: col })
+      );
+      trim.position.set(308, h + 0.35, z);
+      scene.add(trim);
+
+      // Neon Hotel Sign facing Ocean Drive
+      const sTex = createNeonSignTex(hotelNames[Math.abs(Math.floor(z / 54)) % hotelNames.length], col);
+      const sign = new THREE.Mesh(new THREE.PlaneGeometry(18, 4.4), new THREE.MeshBasicMaterial({ map: sTex }));
+      sign.position.set(326.4, h * 0.68, z);
+      sign.rotation.y = Math.PI / 2;
+      scene.add(sign);
+    }
+
+    // Lifeguard Towers & Beach Umbrellas (InstancedMesh)
+    const towerColors = [0xff5c8a, 0x00d9e8, 0xffd166, 0x9b5de5];
+    for (let z = -340; z <= 340; z += 110) {
+      const col = towerColors[Math.abs(Math.floor(z / 110)) % towerColors.length];
+      const g = new THREE.Group();
+      const base = new THREE.Mesh(new THREE.BoxGeometry(5.5, 4.5, 5.5), new THREE.MeshStandardMaterial({ color: col }));
+      base.position.y = 4.6;
+      const roof = new THREE.Mesh(new THREE.ConeGeometry(4.8, 2.2, 4), new THREE.MeshStandardMaterial({ color: 0xffffff }));
+      roof.position.y = 8;
+      roof.rotation.y = Math.PI / 4;
+      const legs = new THREE.Mesh(new THREE.BoxGeometry(4.8, 3.2, 4.8), new THREE.MeshStandardMaterial({ color: 0x6f4e37 }));
+      legs.position.y = 1.6;
+      g.add(legs, base, roof);
+      g.position.set(452, 0, z);
+      scene.add(g);
+    }
+
+    // Beach Umbrellas InstancedMesh
+    const umbCount = 90;
+    const umbGeo = new THREE.ConeGeometry(2.6, 1.1, 8);
+    const umbMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.7 });
+    const instUmb = new THREE.InstancedMesh(umbGeo, umbMat, umbCount);
+    const dummy = new THREE.Object3D();
+    const uColors = [new THREE.Color(0xff2e97), new THREE.Color(0x00f0ff), new THREE.Color(0xffd166), new THREE.Color(0xff6b6b)];
+    for (let i = 0; i < umbCount; i++) {
+      dummy.position.set(418 + Math.random() * 58, 2.2, -380 + Math.random() * 760);
+      dummy.rotation.set((Math.random() - 0.5) * 0.12, Math.random() * Math.PI * 2, (Math.random() - 0.5) * 0.12);
+      dummy.scale.set(1, 1, 1);
+      dummy.updateMatrix();
+      instUmb.setMatrixAt(i, dummy.matrix);
+      instUmb.setColorAt(i, uColors[i % uColors.length]);
+    }
+    scene.add(instUmb);
+
+    // =========================================================================
+    // 2. DOWNTOWN LEONIDA: SKYSCRAPERS, HELIPADS, SKYBRIDGES & PLAZA
+    // =========================================================================
+    const dtTex = createFacadeTex('#222e4a', '#ffe3a8', 18, 9);
+    const dtMat = new THREE.MeshStandardMaterial({
+      map: dtTex,
+      roughness: 0.3,
+      metalness: 0.45,
+      emissive: new THREE.Color(0x1f2847),
+      emissiveMap: dtTex,
+      emissiveIntensity: 0.58
+    });
+
+    const skyscrapers = [];
+    for (let x = -195; x >= -510; x -= 66) {
+      for (let z = -195; z <= 185; z += 66) {
+        if (Math.abs(x + 330) < 40 && Math.abs(z) < 40) continue; // Plaza open space
+        const h = 48 + Math.random() * 125;
+        const w = 34 + Math.random() * 16;
+        const d = 34 + Math.random() * 16;
+        skyscrapers.push({ x, z, w, h, d });
+      }
+    }
+
+    const instSky = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), dtMat, skyscrapers.length);
+    instSky.castShadow = true;
+    instSky.receiveShadow = true;
+    skyscrapers.forEach((b, i) => {
+      dummy.position.set(b.x, b.h / 2, b.z);
+      dummy.scale.set(b.w, b.h, b.d);
+      dummy.rotation.set(0, 0, 0);
+      dummy.updateMatrix();
+      instSky.setMatrixAt(i, dummy.matrix);
+
+      // Add stepped crown or helipad on tallest towers
+      if (b.h > 110) {
+        const crown = new THREE.Mesh(new THREE.BoxGeometry(b.w * 0.65, 14, b.d * 0.65), dtMat);
+        crown.position.set(b.x, b.h + 7, b.z);
+        scene.add(crown);
+        const antenna = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.3, 0.5, 24, 6),
+          new THREE.MeshBasicMaterial({ color: 0xff2e97 })
+        );
+        antenna.position.set(b.x, b.h + 26, b.z);
+        scene.add(antenna);
+      }
+    });
+    scene.add(instSky);
+
+    // Downtown Central Plaza Fountain
+    const plaza = new THREE.Mesh(new THREE.CylinderGeometry(32, 32, 0.3, 24), concreteMat);
+    plaza.position.set(-330, 0.15, 0);
+    scene.add(plaza);
+    const fountain = new THREE.Mesh(new THREE.CylinderGeometry(12, 14, 1.4, 24), new THREE.MeshBasicMaterial({ color: 0x00d9e8 }));
+    fountain.position.set(-330, 0.8, 0);
+    scene.add(fountain);
+
+    // Downtown Main Avenues
+    [-290, -400].forEach((ax) => {
+      const av = new THREE.Mesh(new THREE.PlaneGeometry(24, 960), roadMat);
+      av.rotation.x = -Math.PI / 2;
+      av.position.set(ax, 0.06, -20);
+      av.receiveShadow = true;
+      scene.add(av);
+    });
+
+    // =========================================================================
+    // 3. BAYSIDE BRIDGES & CAUSEWAY
+    // =========================================================================
+    function buildBridge(xStart, xEnd, zPos, width = 22, arched = true) {
+      const len = Math.abs(xEnd - xStart);
+      const midX = (xStart + xEnd) / 2;
+      const deckMat = new THREE.MeshStandardMaterial({ map: texAsphaltV, roughness: 0.82 });
+      const deck = new THREE.Mesh(new THREE.BoxGeometry(len, 1.8, width), deckMat);
+      deck.position.set(midX, 4.2, zPos);
+      deck.castShadow = true;
+      deck.receiveShadow = true;
+      scene.add(deck);
+
+      // Guardrails
+      [-1, 1].forEach((side) => {
+        const rail = new THREE.Mesh(new THREE.BoxGeometry(len, 1.4, 0.8), new THREE.MeshStandardMaterial({ color: 0xdbe2ee }));
+        rail.position.set(midX, 5.6, zPos + side * (width / 2 - 0.5));
+        scene.add(rail);
+      });
+
+      // Suspension Arches & Lights
+      if (arched) {
+        const archMat = new THREE.MeshStandardMaterial({ color: 0xf4f6f8, metalness: 0.4, roughness: 0.35 });
+        const glowMat = new THREE.MeshBasicMaterial({ color: 0x00f0ff });
+        [-1, 1].forEach((side) => {
+          const arch = new THREE.Mesh(new THREE.TorusGeometry(len * 0.24, 1.4, 8, 28, Math.PI), archMat);
+          arch.position.set(midX, 4.8, zPos + side * (width / 2));
+          scene.add(arch);
+
+          const neonArch = new THREE.Mesh(new THREE.TorusGeometry(len * 0.24, 0.45, 6, 28, Math.PI), glowMat);
+          neonArch.position.set(midX, 5.2, zPos + side * (width / 2 + 0.6));
+          scene.add(neonArch);
+        });
+      }
+
+      // Support Pillars
+      for (let px = xStart + 40; px < xEnd; px += 60) {
+        const pillar = new THREE.Mesh(new THREE.CylinderGeometry(2.6, 3.2, 16, 10), concreteMat);
+        pillar.position.set(px, -3.5, zPos);
+        scene.add(pillar);
+      }
+    }
+
+    // Main Causeway connecting Mainland -> Starfish Island -> Vice Beach
+    buildBridge(-130, -30, 0, 24, true);
+    buildBridge(130, 230, 0, 24, true);
+    // North Bayside Bridge
+    buildBridge(-130, 230, -280, 22, true);
+    // South Harbor Bridge
+    buildBridge(-130, 230, 260, 22, false);
+
+    // =========================================================================
+    // 4. LITTLE CUBA / MID-TOWN & CITY PARK (NORTH-WEST)
+    // =========================================================================
+    const parkGrass = new THREE.Mesh(new THREE.BoxGeometry(190, 0.4, 190), grassMat);
+    parkGrass.position.set(-410, 0.15, -340);
+    parkGrass.receiveShadow = true;
+    scene.add(parkGrass);
+
+    // Park Pond
+    const pond = new THREE.Mesh(new THREE.CircleGeometry(38, 28), new THREE.MeshBasicMaterial({ color: 0x0e8da8 }));
+    pond.rotation.x = -Math.PI / 2;
+    pond.position.set(-410, 0.38, -340);
+    scene.add(pond);
+
+    // Little Cuba Colorful Stucco Buildings
+    const cubaColors = [0xffa987, 0xffd166, 0x80ed99, 0x72efdd, 0xf7a8b8];
+    for (let x = -220; x >= -520; x -= 48) {
+      for (let z = -250; z >= -460; z -= 48) {
+        if (x < -315 && x > -505 && z < -245 && z > -435) continue; // Keep park clear
+        const h = 10 + Math.random() * 14;
+        const m = new THREE.Mesh(
+          new THREE.BoxGeometry(28, h, 26),
+          new THREE.MeshStandardMaterial({ color: cubaColors[Math.abs(Math.floor(x + z)) % cubaColors.length], roughness: 0.78 })
+        );
+        m.position.set(x, h / 2, z);
+        m.castShadow = true;
+        scene.add(m);
+      }
+    }
+
+    // =========================================================================
+    // 5. STARFISH ISLAND: LUXURY VILLAS & POOLS
+    // =========================================================================
+    const villaCoords = [
+      [50, -48], [50, 48], [0, -32], [100, -32], [0, 32], [100, 32]
+    ];
+    const villaMat = new THREE.MeshStandardMaterial({ color: 0xf6f6fa, roughness: 0.35 });
+    const poolMat = new THREE.MeshBasicMaterial({ color: 0x00f0ff });
+    villaCoords.forEach(([vx, vz]) => {
+      const villa = new THREE.Mesh(new THREE.BoxGeometry(24, 9, 18), villaMat);
+      villa.position.set(vx, 4.5, vz);
+      villa.castShadow = true;
+      scene.add(villa);
+      const pool = new THREE.Mesh(new THREE.PlaneGeometry(10, 6), poolMat);
+      pool.rotation.x = -Math.PI / 2;
+      pool.position.set(vx, 0.12, vz + (vz > 0 ? 13 : -13));
+      scene.add(pool);
+    });
+
+    // =========================================================================
+    // 6. LEONIDA MARINA & PORT (SOUTH): CONTAINERS, CRANES & LIGHTHOUSE
+    // =========================================================================
+    const portPad = new THREE.Mesh(new THREE.BoxGeometry(360, 0.6, 220), concreteMat);
+    portPad.position.set(-290, 0.25, 380);
+    portPad.receiveShadow = true;
+    scene.add(portPad);
+
+    // Instanced Shipping Containers
+    const contCount = 120;
+    const contGeo = new THREE.BoxGeometry(12, 4.8, 5.2);
+    const contMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.65 });
+    const instCont = new THREE.InstancedMesh(contGeo, contMat, contCount);
+    const cPalette = [new THREE.Color(0xd9383a), new THREE.Color(0x2a6fdb), new THREE.Color(0xf2a900), new THREE.Color(0x2a9d8f), new THREE.Color(0xe76f51)];
+    for (let i = 0; i < contCount; i++) {
+      const row = Math.floor(i / 20);
+      const col = i % 20;
+      const tier = row % 3;
+      dummy.position.set(-430 + col * 14, 2.8 + tier * 5.0, 320 + Math.floor(row / 3) * 32);
+      dummy.rotation.set(0, 0, 0);
+      dummy.scale.set(1, 1, 1);
+      dummy.updateMatrix();
+      instCont.setMatrixAt(i, dummy.matrix);
+      instCont.setColorAt(i, cPalette[i % cPalette.length]);
+    }
+    scene.add(instCont);
+
+    // Gantry Cranes
+    [-360, -240].forEach((cx) => {
+      const crane = new THREE.Group();
+      const legMat = new THREE.MeshStandardMaterial({ color: 0xff9a3c, metalness: 0.5, roughness: 0.4 });
+      const leg1 = new THREE.Mesh(new THREE.BoxGeometry(2.8, 42, 2.8), legMat);
+      leg1.position.set(0, 21, -8);
+      const leg2 = new THREE.Mesh(new THREE.BoxGeometry(2.8, 42, 2.8), legMat);
+      leg2.position.set(0, 21, 8);
+      const boom = new THREE.Mesh(new THREE.BoxGeometry(62, 3, 4), legMat);
+      boom.position.set(16, 40, 0);
+      crane.add(leg1, leg2, boom);
+      crane.position.set(cx, 0, 455);
+      scene.add(crane);
+    });
+
+    // Lighthouse at Bay Entrance
+    const lh = new THREE.Group();
+    const lhBody = new THREE.Mesh(new THREE.CylinderGeometry(3.2, 5.5, 36, 12), new THREE.MeshStandardMaterial({ color: 0xfafafa }));
+    lhBody.position.y = 18;
+    const lhTop = new THREE.Mesh(new THREE.CylinderGeometry(3.8, 3.8, 4, 12), new THREE.MeshBasicMaterial({ color: 0xffde59 }));
+    lhTop.position.y = 37;
+    lh.add(lhBody, lhTop);
+    lh.position.set(220, 0, 450);
+    scene.add(lh);
+
+    // =========================================================================
+    // 7. ELEVATED HIGHWAY LOOP & STUNT RAMPS
+    // =========================================================================
+    const hwMat = new THREE.MeshStandardMaterial({ map: texAsphaltV, roughness: 0.8 });
+    const hwLoop = new THREE.Mesh(new THREE.TorusGeometry(280, 10, 6, 64), hwMat);
+    hwLoop.rotation.x = Math.PI / 2;
+    hwLoop.position.set(40, 14, 0);
+    hwLoop.scale.set(1.25, 1.0, 0.08);
+    scene.add(hwLoop);
+
+    // Stunt Ramps
+    const rampGeo = new THREE.BoxGeometry(12, 1.2, 28);
+    const rampMat = new THREE.MeshStandardMaterial({ color: 0xff2e97, roughness: 0.4 });
+    [[378, 120], [-260, 120]].forEach(([rx, rz]) => {
+      const ramp = new THREE.Mesh(rampGeo, rampMat);
+      ramp.position.set(rx, 2.8, rz);
+      ramp.rotation.x = -0.22;
+      scene.add(ramp);
+    });
+
+    // =========================================================================
+    // INSTANCED PALM TREES ACROSS THE ENTIRE MAP
+    // =========================================================================
+    const palmCoords = [];
+    // Ocean Drive & Beach
+    for (let z = -420; z <= 420; z += 26) {
+      palmCoords.push({ x: 372, z, s: 0.95 + Math.random() * 0.4 });
+      palmCoords.push({ x: 338, z, s: 0.95 + Math.random() * 0.4 });
+      if (Math.random() > 0.35) palmCoords.push({ x: 412 + Math.random() * 35, z, s: 0.85 + Math.random() * 0.4 });
+    }
+    // Park & Starfish Island
+    for (let i = 0; i < 65; i++) {
+      palmCoords.push({ x: -340 - Math.random() * 140, z: -270 - Math.random() * 140, s: 0.9 + Math.random() * 0.45 });
+      const ang = Math.random() * Math.PI * 2;
+      const r = 18 + Math.random() * 58;
+      palmCoords.push({ x: 50 + Math.cos(ang) * r, z: Math.sin(ang) * r, s: 0.85 + Math.random() * 0.4 });
+    }
+
+    const trunkGeo = new THREE.CylinderGeometry(0.32, 0.55, 13, 6);
+    const trunkMat = new THREE.MeshStandardMaterial({ color: 0x6f4e37, roughness: 0.95 });
+    const instTrunks = new THREE.InstancedMesh(trunkGeo, trunkMat, palmCoords.length);
+    const frondGeo = new THREE.ConeGeometry(4.2, 2.8, 6);
+    const frondMat = new THREE.MeshStandardMaterial({ color: 0x248248, roughness: 0.8 });
+    const instFronds = new THREE.InstancedMesh(frondGeo, frondMat, palmCoords.length);
+
+    palmCoords.forEach((p, i) => {
+      dummy.position.set(p.x, 6.5 * p.s, p.z);
+      dummy.scale.set(p.s, p.s, p.s);
+      dummy.rotation.set(0, Math.random() * Math.PI * 2, (Math.random() - 0.5) * 0.08);
+      dummy.updateMatrix();
+      instTrunks.setMatrixAt(i, dummy.matrix);
+      dummy.position.set(p.x, 13.2 * p.s, p.z);
+      dummy.scale.set(p.s, p.s * 0.65, p.s);
+      dummy.updateMatrix();
+      instFronds.setMatrixAt(i, dummy.matrix);
+    });
+    scene.add(instTrunks, instFronds);
+
+    // =========================================================================
+    // DRIVEABLE SPORTS CAR (CRUISE MODE)
+    // =========================================================================
+    const car = new THREE.Group();
+    const carBodyMat = new THREE.MeshPhysicalMaterial({
+      color: 0xff2e97,
+      metalness: 0.75,
+      roughness: 0.2,
+      clearcoat: 1.0
+    });
+    const chassis = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.6, 4.6), carBodyMat);
+    chassis.position.y = 0.6;
+    chassis.castShadow = true;
+    const cabin = new THREE.Mesh(new THREE.BoxGeometry(1.8, 0.55, 2.0), new THREE.MeshStandardMaterial({ color: 0x101422, roughness: 0.1 }));
+    cabin.position.set(0, 1.12, 0.2);
+    const glow = new THREE.Mesh(new THREE.PlaneGeometry(2.1, 4.0), new THREE.MeshBasicMaterial({ color: 0x00f0ff, transparent: true, opacity: 0.48, side: THREE.DoubleSide }));
+    glow.rotation.x = -Math.PI / 2;
+    glow.position.y = 0.1;
+    car.add(chassis, cabin, glow);
+    car.position.set(350, 0.3, 60);
+    scene.add(car);
+
+    const carState = { x: 350, y: 0.3, z: 60, heading: 0, speed: 0 };
+
+    // =========================================================================
+    // DISTRICT DETECTION & UI BINDINGS
+    // =========================================================================
+    const districtNameEl = document.getElementById('district-name');
+    const modeDroneBtn = document.getElementById('mode-drone');
+    const modeCarBtn = document.getElementById('mode-car');
+    const speedCardEl = document.getElementById('speed-card');
+    const speedValueEl = document.getElementById('speed-value');
+    const controlsHintEl = document.getElementById('controls-hint');
+
+    function getDistrict(x, z) {
+      if (Math.hypot(x - 50, z) < 96) return 'STARFISH ISLAND';
+      if (x > 220) return 'VICE BEACH';
+      if (x > -125 && x <= 220) return 'BAYSIDE WATERWAY';
+      if (z > 250) return 'MARINA & PORT';
+      if (z < -210) return 'LITTLE CUBA & PARK';
+      return 'DOWNTOWN LEONIDA';
+    }
+
+    function setMode(m) {
+      state.mode = m;
+      modeDroneBtn.classList.toggle('active', m === 'drone');
+      modeCarBtn.classList.toggle('active', m === 'car');
+      speedCardEl.classList.toggle('visible', m === 'car');
+      controls.enabled = (m === 'drone');
+      controlsHintEl.innerHTML = m === 'drone'
+        ? '<span><span class="kbd">WASD</span>Fly</span><span><span class="kbd">Q/E</span>Up/Down</span><span><span class="kbd">SHIFT</span>Boost</span><span><span class="kbd">DRAG</span>Look</span>'
+        : '<span><span class="kbd">WASD</span>Drive</span><span><span class="kbd">SHIFT</span>Turbo</span><span><span class="kbd">F</span>Drone Cam</span>';
+    }
+
+    modeDroneBtn.addEventListener('click', () => setMode('drone'));
+    modeCarBtn.addEventListener('click', () => setMode('car'));
+
+    document.getElementById('time-slider').addEventListener('input', (e) => {
+      updateTimeOfDay(parseFloat(e.target.value));
+    });
+
+    document.querySelectorAll('.tp-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const tp = TELEPORTS[btn.dataset.tp];
+        if (!tp) return;
+        if (state.mode === 'drone') {
+          camera.position.set(...tp.pos);
+          controls.target.set(...tp.target);
+        } else {
+          carState.x = tp.car[0];
+          carState.y = tp.car[1];
+          carState.z = tp.car[2];
+          carState.heading = tp.car[3];
+          carState.speed = 0;
+        }
+      });
+    });
+
+    // =========================================================================
+    // INTERACTIVE 2D MINIMAP
+    // =========================================================================
+    const mm = document.getElementById('minimap-canvas');
+    const mctx = mm.getContext('2d');
+
+    function drawMinimap(focusX, focusZ, heading) {
+      const w = mm.width;
+      const h = mm.height;
+      mctx.fillStyle = '#09344a';
+      mctx.fillRect(0, 0, w, h);
+
+      const mapX = (wx) => ((wx + 660) / 1320) * w;
+      const mapY = (wz) => ((wz + 540) / 1080) * h;
+
+      // Mainland
+      mctx.fillStyle = '#252138';
+      mctx.fillRect(mapX(-650), mapY(-540), (530 / 1320) * w, h);
+
+      // Vice Beach Island & Sand
+      mctx.fillStyle = '#322f47';
+      mctx.fillRect(mapX(220), mapY(-480), (190 / 1320) * w, (960 / 1080) * h);
+      mctx.fillStyle = '#d9b589';
+      mctx.fillRect(mapX(400), mapY(-480), (110 / 1320) * w, (960 / 1080) * h);
+
+      // Park
+      mctx.fillStyle = '#2e7d47';
+      mctx.fillRect(mapX(-505), mapY(-435), (190 / 1320) * w, (190 / 1080) * h);
+
+      // Starfish Island
+      mctx.fillStyle = '#38995a';
+      mctx.beginPath();
+      mctx.arc(mapX(50), mapY(0), (86 / 1320) * w, 0, Math.PI * 2);
+      mctx.fill();
+
+      // Bridges
+      mctx.strokeStyle = '#9aa0b8';
+      mctx.lineWidth = 4;
+      [0, -280, 260].forEach((bz) => {
+        mctx.beginPath();
+        mctx.moveTo(mapX(-130), mapY(bz));
+        mctx.lineTo(mapX(230), mapY(bz));
+        mctx.stroke();
+      });
+
+      // District Labels
+      mctx.fillStyle = 'rgba(255,255,255,0.72)';
+      mctx.font = 'bold 10px Inter, sans-serif';
+      mctx.fillText('DOWNTOWN', mapX(-460), mapY(-20));
+      mctx.fillText('PARK', mapX(-440), mapY(-340));
+      mctx.fillText('PORT', mapX(-330), mapY(380));
+      mctx.fillText('BEACH', mapX(300), mapY(-20));
+
+      // Arrow
+      mctx.save();
+      mctx.translate(mapX(focusX), mapY(focusZ));
+      mctx.rotate(-heading);
+      mctx.fillStyle = '#00f0ff';
+      mctx.beginPath();
+      mctx.moveTo(0, -8);
+      mctx.lineTo(5.5, 6);
+      mctx.lineTo(-5.5, 6);
+      mctx.closePath();
+      mctx.fill();
+      mctx.restore();
+    }
+
+    // =========================================================================
+    // MAIN LOOP
+    // =========================================================================
+    const clock = new THREE.Clock();
+    const fwd = new THREE.Vector3();
+    const right = new THREE.Vector3();
+
+    function animate() {
+      requestAnimationFrame(animate);
+      const dt = Math.min(clock.getDelta(), 0.05);
+      state.elapsed += dt;
+
+      texWater.offset.y += dt * 0.06;
+      texWater.offset.x = Math.sin(state.elapsed * 0.35) * 0.04;
+
+      if (state.mode === 'drone') {
+        const flySpeed = (keys['ShiftLeft'] || keys['ShiftRight'] ? 160 : 68) * dt;
+        camera.getWorldDirection(fwd);
+        fwd.y = 0;
+        fwd.normalize();
+        right.crossVectors(fwd, THREE.Object3D.DEFAULT_UP).normalize();
+
+        const move = new THREE.Vector3();
+        if (keys['KeyW'] || keys['ArrowUp']) move.add(fwd);
+        if (keys['KeyS'] || keys['ArrowDown']) move.sub(fwd);
+        if (keys['KeyD'] || keys['ArrowRight']) move.add(right);
+        if (keys['KeyA'] || keys['ArrowLeft']) move.sub(right);
+        if (keys['KeyE']) move.y += 1;
+        if (keys['KeyQ']) move.y -= 1;
+
+        if (move.lengthSq() > 0) {
+          move.normalize().multiplyScalar(flySpeed);
+          camera.position.add(move);
+          controls.target.add(move);
+        }
+        camera.position.y = Math.max(3, camera.position.y);
+        controls.update();
+
+        districtNameEl.textContent = getDistrict(camera.position.x, camera.position.z);
+        drawMinimap(camera.position.x, camera.position.z, Math.atan2(-fwd.x, -fwd.z));
+      } else {
+        const turbo = keys['ShiftLeft'] || keys['ShiftRight'];
+        const maxSpd = turbo ? 72 : 46;
+        if (keys['KeyW'] || keys['ArrowUp']) carState.speed += (turbo ? 48 : 30) * dt;
+        else if (keys['KeyS'] || keys['ArrowDown']) carState.speed -= 34 * dt;
+        else carState.speed *= Math.pow(0.3, dt);
+
+        carState.speed = THREE.MathUtils.clamp(carState.speed, -18, maxSpd);
+        const steer = ((keys['KeyA'] || keys['ArrowLeft']) ? 1 : 0) - ((keys['KeyD'] || keys['ArrowRight']) ? 1 : 0);
+        carState.heading += steer * 2.1 * Math.min(Math.abs(carState.speed) / 14, 1) * (carState.speed >= 0 ? 1 : -1) * dt;
+
+        const fx = -Math.sin(carState.heading);
+        const fz = -Math.cos(carState.heading);
+        carState.x += fx * carState.speed * dt;
+        carState.z += fz * carState.speed * dt;
+        car.position.set(carState.x, carState.y, carState.z);
+        car.rotation.y = carState.heading;
+
+        camera.position.lerp(new THREE.Vector3(carState.x - fx * 12, carState.y + 5.6, carState.z - fz * 12), 1 - Math.exp(-dt * 8));
+        camera.lookAt(carState.x + fx * 14, carState.y + 1.8, carState.z + fz * 14);
+
+        speedValueEl.textContent = Math.round(Math.abs(carState.speed) * 4);
+        districtNameEl.textContent = getDistrict(carState.x, carState.z);
+        drawMinimap(carState.x, carState.z, carState.heading);
+      }
+
+      composer.render();
+    }
+
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      composer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    updateTimeOfDay(state.timeOfDay);
+    animate();
+  </script>
+</body>
+</html>
